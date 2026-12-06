@@ -1738,10 +1738,10 @@ static Result run(unsigned seed, bool verbose, std::uint64_t durationSeconds,
     auto lastSnapshotWall = simStart;
     std::uint64_t lastSnapshotSim = simulationStartSeconds;
     std::uint64_t lastSnapshotSurvivorEvents = 0, lastSnapshotZombieEvents = 0;
-    std::uint64_t nextTimelineFrame = timelineOutput
+    std::uint64_t nextTimelineFrame = timelineOutput.is_open()
         ? w.simSeconds + timelineInterval : std::numeric_limits<std::uint64_t>::max();
     std::uint64_t lastTimelineFrame = std::numeric_limits<std::uint64_t>::max();
-    if (timelineOutput) {
+    if (timelineOutput.is_open()) {
         writeTimelineFrame(timelineOutput, w, summarize(w));
         timelineOutput.flush();
         if (streamingEvents) eventOutput.flush();
@@ -1755,7 +1755,7 @@ static Result run(unsigned seed, bool verbose, std::uint64_t durationSeconds,
         }
         stopAt = std::min(stopAt, nextTimelineFrame);
         step(w, stopAt);
-        if (timelineOutput && w.simSeconds >= nextTimelineFrame) {
+        if (timelineOutput.is_open() && w.simSeconds >= nextTimelineFrame) {
             writeTimelineFrame(timelineOutput, w, summarize(w));
             timelineOutput.flush();
             if (streamingEvents) eventOutput.flush();
@@ -1782,13 +1782,13 @@ static Result run(unsigned seed, bool verbose, std::uint64_t durationSeconds,
         }
     }
     Result result = summarize(w);
-    if (timelineOutput && lastTimelineFrame != w.simSeconds) {
+    if (timelineOutput.is_open() && lastTimelineFrame != w.simSeconds) {
         writeTimelineFrame(timelineOutput, w, result);
         timelineOutput.flush();
         if (streamingEvents) eventOutput.flush();
         lastTimelineFrame = w.simSeconds;
     }
-    if (timelineOutput) {
+    if (timelineOutput.is_open()) {
         timelineOutput << "{\"record\":\"footer\",\"sim_seconds\":" << w.simSeconds
                        << ",\"frames_complete\":true}\n";
         timelineOutput.flush();

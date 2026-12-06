@@ -5,3 +5,11 @@ build/
 *.out
 *.osm
 *.osm.pbf
+
+# Simulation logs, snapshots, and Python cache
+.events.jsonl
+.log
+.snapshot.jsonl
+.timeline.jsonl
+__pycache__/
+*.py[cod]

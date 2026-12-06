@@ -1,0 +1,772 @@
+Newton County baseline: population 600, households 261, sites 312, roads 16, index cases 4, first case 42, origin hospital
+Index case ids: 0 2 8 42
+Initial social graph: 552 family, 57 friend, 194 coworker, 131 classmate, 69 neighbor pairs (sparse directed edges)
+Hospital: Fictional Neosho Regional Hospital (8 floors), 8 floors / 260 beds, 11 staff (4 on site), 4 inpatients; room-level geometry is abstract, entrance and stair routing are active
+Hospital floors floor:inpatients/staff/index-cases 0:1/0/1 1:1/0/1 2:1/0/1 3:1/3/1 4:0/3/0 5:0/3/0 6:0/2/0 7:0/0/0
+
+[SIM DAY 1 06:00 | total wall 0.01s | total sim 0 sec | last interval 0.01s, 0 sim-sec (0 sim-sec/wall-sec)]
+PEOPLE    alive 600 / 600 | deaths 0 (infection 0, zombie 0, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 596 | zombies inside 0 | entries/exits 0/0 | stair-floor changes 0
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 35/4/0)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 4/0/0/0 | active zombies: 0/0/0/0 | affected 5km cells 1/64 | farthest active zombie 0.0 km
+OUTBREAK  infected alive 4 (0 symptomatic) | bite attempts 0 | infections total 4 (initial cases 4; by bites 0)
+CRISIS    awareness avg 0.002 | routine/concerned/alerted/survival 596/4/0/0 | evacuating now 0 | evacuation starts/completions 0/0 | rumor transfers 0 | state changes 4
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 0/0/0/0/4/0/0/0/0 | evidence events 4
+LEARNING  direct zombie-threat/bite-transmission/reanimation 0/0/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 0/0/0/0
+          bite outcomes: new infections 0 | failed infection rolls 0 | repeat bites on already infected 0
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 0 | zombies alive 0 | zombies killed 0 | zombie records 0 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 0 | hits 0 (0.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 0/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 0 (uninfected/infected targets 0/0) | no prey/dead/out of reach/cooldown 0/0/0/0 | retargets after death 0 | human damage 0.0 | lethal bites 0
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 0 | extra connected bites 0 | max attackers on one victim 0 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.200 (>=.70/full 0/0; food reserve 17.5 days, <=3/depleted 0/0) | thirst 0.094 (>=.70/full 0/0; water reserve 4.0 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.10/0.00/0.70
+FOOD      current: sites 50332 + alive carry 39 + dead carry 0 = 50371 | expected: start 50371 + produced 0 - eaten 0 = 50371 | balance delta 0
+          scavenged 0 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 0 | zombie records dead 0
+          meals by source: carried 0 | home pantry 0 | public sites 0 | shared between people 0
+          on-site stocks: household 13831 | public retail/service 33001 | farms/food processing 3500
+WATER     current: sites 54342 + alive carry 117 + dead carry 0 = 54459 | expected: start 54459 + produced 0 - drunk 0 = 54459 | balance delta 0
+          water transfers collected 117 (sites to people) | drank 0 liters: carried/home/public 0/0/0
+          on-site stocks: household 16398 | springs/wells 1980 | utility 3600 | other public sites 32364
+FARM INPUT seed units sites/carry 21428/0/0 - open 0.0000 = 21428.00 | start 21428 - used 0 - open 0.0000 = 21428.00 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/0/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 3/3 |            all: Rest=12
+           on-shift actions: Rest=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 720/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/0/0
+FOOD PLAN active 0 | started 0 | stalled/failed 0
+AI        survivor updates 3 total (0.0/person; +3 this interval, 0.01/person) / 600 people | zombie updates 0 (+0 this interval) / 0 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=603 threat=0 sound=0 witness=0 reanimation=0 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=0 stale-discarded=0 compactions=0 max-queue=600
+SCHED zombie   queued routine=0 threat=0 sound=0 witness=0 reanimation=0 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=0 stale-discarded=0 compactions=0 max-queue=0
+PHASE ms cumulative: world-maintenance 0.0 | survivor-state 0.0 | survivor-AI 0.0 | survivor-resolve 0.2 | zombie-AI 0.0 | zombie-resolve 0.0
+ACTIONS active: Flee=0 Fight=0 Hide=0 Eat=0 Rest=598 Scavenge=0 HelpAlly=0 JoinGroup=0 Explore=0 Commute=0 Work=0 ShareFood=0 Drink=2 | update events: Flee=0 Fight=0 Hide=0 Eat=0 Rest=3 Scavenge=0 HelpAlly=0 JoinGroup=0 Explore=0 Commute=0 Work=0 ShareFood=0 Drink=0
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=0/0/0/0 Fight=0/0/0/0 Hide=0/0/0/0 Eat=0/0/0/0 Rest=0/0/0/0 Scavenge=0/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=0/0/0/0 Commute=0/0/0/0 Work=0/0/0/0 ShareFood=0/0/0/0 Drink=0/0/0/0
+WORK      active hours 0.0 | study hours 0.0 | staffed farm-site hours 0.0 | farm meals 0 | seed/feed units used 0/0 | workplace treatments 0
+          work hours by occupation:
+          attendance now on-shift/within-10m/working/commuting 39/35/0/0 | home-work distance avg/max 5489/25449m, >5km 168/353
+
+ZOMBIE ACTIONS active: Wander=0 Chase=0 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=0 Chase=0 Attack=0 Investigate=0 Hunt=0 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=0/0/0/0 Chase=0/0/0/0 Attack=0/0/0/0 Investigate=0/0/0/0 Hunt=0/0/0/0 Herd=0/0/0/0
+NOISE total-emitted=0 live=0 peak-live=0 grid-builds=1
+KNOWLEDGE known-sites total=6369 avg=10.6 max=16 | relationships total=1972 avg=3.3 max=7 | gossip calls=0 site-additions=0 | new contact edges=0
+RESOURCE MAP dedicated food sites avg/max 5.3/7 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=1972 living=1972 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=0 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.497/0.620/0.499/0.000/0.000/0.421
+EVENTS total=51 in-memory=51 older-overwritten=0 entities=912
+
+[SIM DAY 1 07:00 | total wall 0.02s | total sim 3600 sec | last interval 0.01s, 3600 sim-sec (389694 sim-sec/wall-sec)]
+PEOPLE    alive 600 / 600 | deaths 0 (infection 0, zombie 0, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 596 | zombies inside 0 | entries/exits 0/0 | stair-floor changes 0
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 36/4/0)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 4/0/0/0 | active zombies: 0/0/0/0 | affected 5km cells 1/64 | farthest active zombie 0.0 km
+OUTBREAK  infected alive 4 (0 symptomatic) | bite attempts 0 | infections total 4 (initial cases 4; by bites 0)
+CRISIS    awareness avg 0.002 | routine/concerned/alerted/survival 596/4/0/0 | evacuating now 0 | evacuation starts/completions 0/0 | rumor transfers 1 | state changes 4
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 0/0/0/0/4/0/1/0/0 | evidence events 5
+LEARNING  direct zombie-threat/bite-transmission/reanimation 0/0/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 0/0/0/0
+          bite outcomes: new infections 0 | failed infection rolls 0 | repeat bites on already infected 0
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 0 | zombies alive 0 | zombies killed 0 | zombie records 0 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 0 | hits 0 (0.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 0/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 0 (uninfected/infected targets 0/0) | no prey/dead/out of reach/cooldown 0/0/0/0 | retargets after death 0 | human damage 0.0 | lethal bites 0
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 0 | extra connected bites 0 | max attackers on one victim 0 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.217 (>=.70/full 0/0; food reserve 17.5 days, <=3/depleted 0/0) | thirst 0.112 (>=.70/full 0/0; water reserve 4.0 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.11/0.00/0.84
+FOOD      current: sites 50331 + alive carry 39 + dead carry 0 = 50370 | expected: start 50371 + produced 0 - eaten 1 = 50370 | balance delta 0
+          scavenged 0 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 0 | zombie records dead 0
+          meals by source: carried 0 | home pantry 1 | public sites 0 | shared between people 0
+          on-site stocks: household 13830 | public retail/service 33001 | farms/food processing 3500
+WATER     current: sites 54310 + alive carry 117 + dead carry 0 = 54427 | expected: start 54459 + produced 0 - drunk 32 = 54427 | balance delta 0
+          water transfers collected 117 (sites to people) | drank 32 liters: carried/home/public 0/31/1
+          on-site stocks: household 16367 | springs/wells 1980 | utility 3600 | other public sites 32363
+FARM INPUT seed units sites/carry 21428/0/0 - open 0.0000 = 21428.00 | start 21428 - used 0 - open 0.0000 = 21428.00 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 3/3 |            all: Scavenge=4 Work=3 Drink=5
+           on-shift actions: Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 720/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/0/0
+FOOD PLAN active 0 | started 0 | stalled/failed 0
+AI        survivor updates 709 total (1.2/person; +706 this interval, 1.18/person) / 600 people | zombie updates 0 (+0 this interval) / 0 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=1309 threat=0 sound=0 witness=0 reanimation=0 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=0 stale-discarded=0 compactions=0 max-queue=600
+SCHED zombie   queued routine=0 threat=0 sound=0 witness=0 reanimation=0 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=0 stale-discarded=0 compactions=0 max-queue=0
+PHASE ms cumulative: world-maintenance 0.0 | survivor-state 0.5 | survivor-AI 1.1 | survivor-resolve 0.8 | zombie-AI 0.1 | zombie-resolve 0.0
+ACTIONS active: Flee=0 Fight=0 Hide=0 Eat=0 Rest=38 Scavenge=67 HelpAlly=0 JoinGroup=0 Explore=12 Commute=44 Work=35 ShareFood=0 Drink=404 | update events: Flee=0 Fight=0 Hide=0 Eat=1 Rest=601 Scavenge=74 HelpAlly=0 JoinGroup=0 Explore=1 Commute=0 Work=0 ShareFood=0 Drink=32
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=0/0/0/0 Fight=0/0/0/0 Hide=0/0/0/0 Eat=1/0/0/0 Rest=598/0/0/0 Scavenge=74/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=1/0/0/0 Commute=0/0/0/0 Work=0/0/0/0 ShareFood=0/0/0/0 Drink=32/0/0/0
+WORK      active hours 0.0 | study hours 0.0 | staffed farm-site hours 0.0 | farm meals 0 | seed/feed units used 0/0 | workplace treatments 0
+          work hours by occupation:
+          attendance now on-shift/within-10m/working/commuting 79/35/35/44 | home-work distance avg/max 5489/25449m, >5km 168/353
+
+ZOMBIE ACTIONS active: Wander=0 Chase=0 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=0 Chase=0 Attack=0 Investigate=0 Hunt=0 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=0/0/0/0 Chase=0/0/0/0 Attack=0/0/0/0 Investigate=0/0/0/0 Hunt=0/0/0/0 Herd=0/0/0/0
+NOISE total-emitted=0 live=0 peak-live=0 grid-builds=1
+KNOWLEDGE known-sites total=6551 avg=10.9 max=19 | relationships total=1974 avg=3.3 max=7 | gossip calls=78 site-additions=34 | new contact edges=1
+RESOURCE MAP dedicated food sites avg/max 5.4/7 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=1974 living=1974 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=2 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.497/0.620/0.498/0.000/0.000/0.421
+EVENTS total=85 in-memory=85 older-overwritten=0 entities=912
+
+[SIM DAY 1 08:00 | total wall 0.03s | total sim 7200 sec | last interval 0.01s, 3600 sim-sec (287933 sim-sec/wall-sec)]
+PEOPLE    alive 599 / 600 | deaths 1 (infection 1, zombie 0, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 516 | zombies inside 1 | entries/exits 1/80 | stair-floor changes 69
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 35/5/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 5/0/0/0 | active zombies: 1/0/0/0 | affected 5km cells 1/64 | farthest active zombie 0.0 km
+OUTBREAK  infected alive 4 (1 symptomatic) | bite attempts 1 | infections total 5 (initial cases 4; by bites 1)
+CRISIS    awareness avg 0.012 | routine/concerned/alerted/survival 592/0/0/7 | evacuating now 4 | evacuation starts/completions 4/0 | rumor transfers 3 | state changes 19
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 7/7/5/5/4/7/2/1/0 | evidence events 38
+LEARNING  direct zombie-threat/bite-transmission/reanimation 7/1/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 8/0/0/0
+          bite outcomes: new infections 1 | failed infection rolls 0 | repeat bites on already infected 0
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 1 | zombies alive 1 | zombies killed 0 | zombie records 1 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 0 | hits 0 (0.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 0/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 1 (uninfected/infected targets 1/0) | no prey/dead/out of reach/cooldown 0/0/4/0 | retargets after death 0 | human damage 0.1 | lethal bites 0
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 0 | extra connected bites 0 | max attackers on one victim 0 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.360 (>=.70/full 0/0; food reserve 17.4 days, <=3/depleted 0/0) | thirst 0.101 (>=.70/full 0/0; water reserve 4.2 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.22/0.01/0.82
+FOOD      current: sites 50356 + alive carry 79 + dead carry 0 = 50435 | expected: start 50371 + produced 65 - eaten 1 = 50435 | balance delta 0
+          scavenged 0 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 1 | zombie records dead 0
+          meals by source: carried 0 | home pantry 1 | public sites 0 | shared between people 0
+          on-site stocks: household 13790 | public retail/service 33001 | farms/food processing 3565
+WATER     current: sites 53788 + alive carry 232 + dead carry 0 = 54020 | expected: start 54459 + produced 0 - drunk 439 = 54020 | balance delta 0
+          water transfers collected 237 (sites to people) | drank 439 liters: carried/home/public 5/433/1
+          on-site stocks: household 15845 | springs/wells 1980 | utility 3600 | other public sites 32363
+FARM INPUT seed units sites/carry 21428/0/0 - open 0.6509 = 21427.35 | start 21428 - used 0 - open 0.6509 = 21427.35 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 7/3 |            all: Scavenge=2 Commute=4 Work=3 Drink=3
+           on-shift actions: Commute=4 Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 0 | started 0 | stalled/failed 0
+AI        survivor updates 1457 total (2.4/person; +748 this interval, 1.25/person) / 600 people | zombie updates 85 (+85 this interval) / 1 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=2056 threat=48 sound=0 witness=7 reanimation=0 | coalesced routine=0 threat=25 sound=0 witness=0 reanimation=0 | superseded=55 stale-discarded=21 compactions=0 max-queue=639
+SCHED zombie   queued routine=85 threat=0 sound=0 witness=0 reanimation=1 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=0 stale-discarded=0 compactions=0 max-queue=1
+PHASE ms cumulative: world-maintenance 0.0 | survivor-state 0.6 | survivor-AI 1.6 | survivor-resolve 5.4 | zombie-AI 0.2 | zombie-resolve 0.0
+ACTIONS active: Flee=1 Fight=0 Hide=0 Eat=8 Rest=21 Scavenge=56 HelpAlly=0 JoinGroup=0 Explore=2 Commute=226 Work=35 ShareFood=0 Drink=250 | update events: Flee=107 Fight=0 Hide=0 Eat=1 Rest=633 Scavenge=157 HelpAlly=0 JoinGroup=0 Explore=13 Commute=48 Work=54 ShareFood=0 Drink=444
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=107/0/0/0 Fight=0/0/0/0 Hide=0/0/0/0 Eat=1/0/0/0 Rest=615/0/0/14 Scavenge=157/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=13/0/0/0 Commute=48/0/0/0 Work=54/0/0/0 ShareFood=0/0/0/0 Drink=436/0/0/8
+WORK      active hours 68.6 | study hours 0.0 | staffed farm-site hours 5.8 | farm meals 65 | seed/feed units used 0/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=17.7 Retail=3.9 Manufacturing=2.0 Transportation=7.9 Agriculture=5.8 Animal care=9.8 Public safety=5.9 Utilities=2.0 Office=5.9 Repair=7.8
+          attendance now on-shift/within-10m/working/commuting 265/35/35/226 | home-work distance avg/max 5489/25449m, >5km 168/353
+
+ZOMBIE ACTIONS active: Wander=0 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=1 Chase=79 Attack=5 Investigate=0 Hunt=0 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=1/0/0/0 Chase=79/0/0/0 Attack=1/0/0/4 Investigate=0/0/0/0 Hunt=0/0/0/0 Herd=0/0/0/0
+NOISE total-emitted=62 live=1 peak-live=3 grid-builds=1
+KNOWLEDGE known-sites total=6647 avg=11.1 max=19 | relationships total=1996 avg=3.3 max=10 | gossip calls=268 site-additions=135 | new contact edges=12
+RESOURCE MAP dedicated food sites avg/max 5.4/8 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=1996 living=1993 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=24 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.494/0.617/0.493/0.000/0.000/0.416
+EVENTS total=609 in-memory=609 older-overwritten=0 entities=913
+
+[SIM DAY 1 09:00 | total wall 0.04s | total sim 10800 sec | last interval 0.01s, 3600 sim-sec (287108 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 511 | zombies inside 1 | entries/exits 47/131 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 28/10/9)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/0/0/0 | affected 5km cells 1/64 | farthest active zombie 0.2 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.001 | routine/concerned/alerted/survival 589/0/0/1 | evacuating now 0 | evacuation starts/completions 5/0 | rumor transfers 3 | state changes 23
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 1/0/1/1/0/1/0/0/0 | evidence events 59
+LEARNING  direct zombie-threat/bite-transmission/reanimation 1/0/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 18/1/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 1 | risen 9 | zombies alive 9 | zombies killed 0 | zombie records 9 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/9/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.413 (>=.70/full 0/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.188 (>=.70/full 0/0; water reserve 4.2 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.26/0.00/0.74
+FOOD      current: sites 50210 + alive carry 245 + dead carry 5 = 50460 | expected: start 50371 + produced 98 - eaten 9 = 50460 | balance delta 0
+          scavenged 1 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 9 | zombie records dead 0
+          meals by source: carried 0 | home pantry 9 | public sites 0 | shared between people 0
+          on-site stocks: household 13611 | public retail/service 33001 | farms/food processing 3598
+WATER     current: sites 53272 + alive carry 729 + dead carry 13 = 54014 | expected: start 54459 + produced 0 - drunk 445 = 54014 | balance delta 0
+          water transfers collected 747 (sites to people) | drank 445 liters: carried/home/public 5/439/1
+          on-site stocks: household 15329 | springs/wells 1980 | utility 3600 | other public sites 32363
+FARM INPUT seed units sites/carry 21428/0/0 - open 0.9845 = 21427.02 | start 21428 - used 0 - open 0.9845 = 21427.02 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 10/3 |            all: Commute=7 Work=3 Drink=2
+           on-shift actions: Commute=7 Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 0 | started 2 | stalled/failed 0
+AI        survivor updates 2404 total (4.0/person; +947 this interval, 1.58/person) / 600 people | zombie updates 315 (+230 this interval) / 9 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=3001 threat=122 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=35 sound=0 witness=7 reanimation=0 | superseded=136 stale-discarded=135 compactions=0 max-queue=639
+SCHED zombie   queued routine=315 threat=0 sound=1 witness=0 reanimation=9 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=9
+PHASE ms cumulative: world-maintenance 0.5 | survivor-state 1.0 | survivor-AI 2.7 | survivor-resolve 7.6 | zombie-AI 0.6 | zombie-resolve 0.7
+ACTIONS active: Flee=0 Fight=0 Hide=0 Eat=13 Rest=1 Scavenge=48 HelpAlly=0 JoinGroup=0 Explore=1 Commute=259 Work=35 ShareFood=0 Drink=233 | update events: Flee=461 Fight=3 Hide=150 Eat=9 Rest=654 Scavenge=257 HelpAlly=0 JoinGroup=0 Explore=15 Commute=280 Work=89 ShareFood=0 Drink=486
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=461/0/0/0 Fight=1/2/0/0 Hide=150/0/0/0 Eat=9/0/0/0 Rest=636/0/0/14 Scavenge=255/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=15/0/0/0 Commute=280/0/0/0 Work=89/0/0/0 ShareFood=0/0/0/0 Drink=442/0/5/39
+WORK      active hours 103.6 | study hours 0.0 | staffed farm-site hours 8.8 | farm meals 98 | seed/feed units used 0/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=26.7 Retail=5.9 Manufacturing=3.0 Transportation=11.9 Agriculture=8.8 Animal care=14.8 Public safety=8.9 Utilities=3.0 Office=8.9 Repair=11.8
+          attendance now on-shift/within-10m/working/commuting 294/35/35/259 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=2 Chase=0 Attack=0 Investigate=0 Hunt=7 Herd=0 | update events: Wander=9 Chase=108 Attack=121 Investigate=2 Hunt=75 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=9/0/0/0 Chase=108/0/0/0 Attack=98/13/0/10 Investigate=2/0/0/0 Hunt=75/0/0/0 Herd=0/0/0/0
+NOISE total-emitted=257 live=1 peak-live=5 grid-builds=1
+KNOWLEDGE known-sites total=6710 avg=11.2 max=20 | relationships total=2014 avg=3.4 max=10 | gossip calls=398 site-additions=174 | new contact edges=21
+RESOURCE MAP dedicated food sites avg/max 5.4/8 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=2014 living=1955 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=42 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.490/0.616/0.489/0.000/0.000/0.413
+EVENTS total=951 in-memory=951 older-overwritten=0 entities=921
+
+[SIM DAY 1 10:00 | total wall 0.05s | total sim 14400 sec | last interval 0.01s, 3600 sim-sec (277473 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 371 | zombies inside 0 | entries/exits 83/308 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 23/10/8) (4,3 27/0/2)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 10/0/0/0 | affected 5km cells 2/64 | farthest active zombie 3.6 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.003 | routine/concerned/alerted/survival 588/0/0/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 3 | state changes 25
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/0/0/0 | evidence events 61
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 19/1/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.517 (>=.70/full 0/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.252 (>=.70/full 49/0; water reserve 4.2 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.35/0.00/0.71
+FOOD      current: sites 50204 + alive carry 274 + dead carry 5 = 50483 | expected: start 50371 + produced 131 - eaten 19 = 50483 | balance delta 0
+          scavenged 2 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 0 | home pantry 19 | public sites 0 | shared between people 0
+          on-site stocks: household 13572 | public retail/service 33001 | farms/food processing 3631
+WATER     current: sites 52886 + alive carry 882 + dead carry 13 = 53781 | expected: start 54459 + produced 0 - drunk 678 = 53781 | balance delta 0
+          water transfers collected 903 (sites to people) | drank 678 liters: carried/home/public 8/666/4
+          on-site stocks: household 14979 | springs/wells 1971 | utility 3597 | other public sites 32339
+FARM INPUT seed units sites/carry 21428/0/0 - open 1.3182 = 21426.68 | start 21428 - used 0 - open 1.3182 = 21426.68 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 12/3 |            all: Commute=9 Work=3
+           on-shift actions: Commute=9 Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 0 | started 2 | stalled/failed 0
+AI        survivor updates 3729 total (6.2/person; +1325 this interval, 2.21/person) / 600 people | zombie updates 705 (+390 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=4326 threat=307 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=38 sound=0 witness=7 reanimation=0 | superseded=321 stale-discarded=327 compactions=0 max-queue=639
+SCHED zombie   queued routine=705 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.5 | survivor-state 1.5 | survivor-AI 4.1 | survivor-resolve 10.3 | zombie-AI 1.3 | zombie-resolve 0.7
+ACTIONS active: Flee=1 Fight=0 Hide=0 Eat=91 Rest=7 Scavenge=31 HelpAlly=0 JoinGroup=0 Explore=1 Commute=305 Work=35 ShareFood=0 Drink=119 | update events: Flee=1200 Fight=3 Hide=150 Eat=19 Rest=654 Scavenge=305 HelpAlly=0 JoinGroup=0 Explore=16 Commute=539 Work=124 ShareFood=0 Drink=719
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=1200/0/0/0 Fight=1/2/0/0 Hide=150/0/0/0 Eat=19/0/0/0 Rest=636/0/0/14 Scavenge=303/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=16/0/0/0 Commute=539/0/0/0 Work=124/0/0/0 ShareFood=0/0/0/0 Drink=672/0/7/40
+WORK      active hours 138.6 | study hours 0.0 | staffed farm-site hours 11.8 | farm meals 131 | seed/feed units used 0/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=35.7 Retail=7.9 Manufacturing=4.0 Transportation=15.9 Agriculture=11.8 Animal care=19.8 Public safety=11.9 Utilities=4.0 Office=11.9 Repair=15.8
+          attendance now on-shift/within-10m/working/commuting 341/41/35/305 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=19 Chase=478 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=19/0/0/0 Chase=478/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=745 live=26 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=6752 avg=11.3 max=20 | relationships total=2026 avg=3.4 max=10 | gossip calls=522 site-additions=206 | new contact edges=27
+RESOURCE MAP dedicated food sites avg/max 5.5/8 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=2026 living=1967 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=54 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.489/0.615/0.486/0.000/0.000/0.411
+EVENTS total=1249 in-memory=1249 older-overwritten=0 entities=922
+
+[SIM DAY 1 11:00 | total wall 0.07s | total sim 18000 sec | last interval 0.01s, 3600 sim-sec (264615 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 430 | zombies inside 0 | entries/exits 174/340 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/7) (5,2 9/0/1) (4,3 33/0/1) (3,4 95/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/1/0/0 | affected 5km cells 4/64 | farthest active zombie 7.4 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.003 | routine/concerned/alerted/survival 588/0/0/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 3 | state changes 25
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/0/0/0 | evidence events 61
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 0/0/0 (unconfirmed mean confidence 0.000) | learned/rumors/corroborated/confirmed 19/1/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.494 (>=.70/full 0/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.333 (>=.70/full 101/0; water reserve 4.2 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.41/0.00/0.59
+FOOD      current: sites 50113 + alive carry 312 + dead carry 5 = 50430 | expected: start 50371 + produced 165 - eaten 106 = 50430 | balance delta 0
+          scavenged 2 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 0 | home pantry 105 | public sites 1 | shared between people 0
+          on-site stocks: household 13447 | public retail/service 33001 | farms/food processing 3665
+WATER     current: sites 52724 + alive carry 1026 + dead carry 13 = 53763 | expected: start 54459 + produced 0 - drunk 696 = 53763 | balance delta 0
+          water transfers collected 1059 (sites to people) | drank 696 liters: carried/home/public 20/671/5
+          on-site stocks: household 14844 | springs/wells 1965 | utility 3594 | other public sites 32321
+FARM INPUT seed units sites/carry 21427/0/0 - open 0.6518 = 21426.35 | start 21428 - used 1 - open 0.6518 = 21426.35 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 12/4 |            all: Commute=9 Work=3
+           on-shift actions: Commute=9 Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 18 | started 20 | stalled/failed 0
+AI        survivor updates 5108 total (8.5/person; +1379 this interval, 2.30/person) / 600 people | zombie updates 1160 (+455 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=5705 threat=532 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=38 sound=0 witness=7 reanimation=0 | superseded=546 stale-discarded=552 compactions=0 max-queue=639
+SCHED zombie   queued routine=1160 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.6 | survivor-state 2.3 | survivor-AI 6.4 | survivor-resolve 11.7 | zombie-AI 2.4 | zombie-resolve 0.8
+ACTIONS active: Flee=1 Fight=0 Hide=2 Eat=17 Rest=50 Scavenge=25 HelpAlly=0 JoinGroup=0 Explore=3 Commute=299 Work=37 ShareFood=0 Drink=156 | update events: Flee=2100 Fight=3 Hide=150 Eat=107 Rest=655 Scavenge=336 HelpAlly=0 JoinGroup=0 Explore=17 Commute=844 Work=159 ShareFood=0 Drink=737
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=2100/0/0/0 Fight=1/2/0/0 Hide=150/0/0/0 Eat=106/0/1/0 Rest=637/0/0/14 Scavenge=334/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=17/0/0/0 Commute=844/0/0/0 Work=159/0/0/0 ShareFood=0/0/0/0 Drink=690/0/7/40
+WORK      active hours 173.6 | study hours 0.0 | staffed farm-site hours 14.8 | farm meals 165 | seed/feed units used 1/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=44.7 Retail=9.9 Manufacturing=5.0 Transportation=19.9 Agriculture=14.8 Animal care=24.8 Public safety=14.9 Utilities=5.0 Office=14.9 Repair=19.8
+          attendance now on-shift/within-10m/working/commuting 341/67/37/297 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=24 Chase=928 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=24/0/0/0 Chase=928/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=1321 live=15 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=6843 avg=11.4 max=21 | relationships total=2058 avg=3.4 max=11 | gossip calls=611 site-additions=289 | new contact edges=43
+RESOURCE MAP dedicated food sites avg/max 5.6/8 | water infrastructure sites avg/max 2.2/4
+RELATIONSHIPS directed=2058 living=1999 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=86 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.482/0.611/0.478/0.000/0.000/0.405
+EVENTS total=1335 in-memory=1335 older-overwritten=0 entities=922
+
+[SIM DAY 1 12:00 | total wall 0.08s | total sim 21600 sec | last interval 0.01s, 3600 sim-sec (275048 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 445 | zombies inside 0 | entries/exits 234/385 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 25/10/7) (5,2 10/0/1) (4,3 32/0/1) (3,4 103/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/0/1/0 | affected 5km cells 4/64 | farthest active zombie 11.0 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.003 | routine/concerned/alerted/survival 588/0/0/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 4 | state changes 25
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.569 (>=.70/full 460/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.381 (>=.70/full 97/20; water reserve 4.2 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.48/0.00/0.65
+FOOD      current: sites 50128 + alive carry 317 + dead carry 5 = 50450 | expected: start 50371 + produced 198 - eaten 119 = 50450 | balance delta 0
+          scavenged 12 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 5 | home pantry 106 | public sites 8 | shared between people 0
+          on-site stocks: household 13436 | public retail/service 32996 | farms/food processing 3696
+WATER     current: sites 52586 + alive carry 1012 + dead carry 13 = 53611 | expected: start 54459 + produced 0 - drunk 848 = 53611 | balance delta 0
+          water transfers collected 1065 (sites to people) | drank 848 liters: carried/home/public 40/803/5
+          on-site stocks: household 14712 | springs/wells 1962 | utility 3594 | other public sites 32318
+FARM INPUT seed units sites/carry 21427/0/0 - open 0.9855 = 21426.01 | start 21428 - used 1 - open 0.9855 = 21426.01 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 12/7 |            all: Commute=6 Work=3 Drink=3
+           on-shift actions: Commute=6 Work=3 Drink=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 12 | started 26 | stalled/failed 0
+AI        survivor updates 6615 total (11.0/person; +1507 this interval, 2.51/person) / 600 people | zombie updates 1796 (+636 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=7212 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=69 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=1796 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.7 | survivor-state 3.0 | survivor-AI 8.2 | survivor-resolve 14.1 | zombie-AI 3.3 | zombie-resolve 0.9
+ACTIONS active: Flee=1 Fight=0 Hide=2 Eat=112 Rest=75 Scavenge=26 HelpAlly=0 JoinGroup=0 Explore=4 Commute=263 Work=31 ShareFood=0 Drink=76 | update events: Flee=3074 Fight=3 Hide=150 Eat=117 Rest=661 Scavenge=361 HelpAlly=0 JoinGroup=0 Explore=20 Commute=1143 Work=196 ShareFood=0 Drink=890
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=3074/0/0/0 Fight=1/2/0/0 Hide=150/0/0/0 Eat=116/0/1/0 Rest=643/0/0/14 Scavenge=359/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=20/0/0/0 Commute=1143/0/0/0 Work=196/0/0/0 ShareFood=0/0/0/0 Drink=841/0/9/40
+WORK      active hours 208.6 | study hours 2.0 | staffed farm-site hours 17.9 | farm meals 198 | seed/feed units used 1/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=53.7 Retail=12.9 Manufacturing=6.0 Transportation=22.9 Agriculture=17.9 Animal care=28.8 Public safety=18.9 Utilities=6.0 Office=17.9 Repair=23.8
+          attendance now on-shift/within-10m/working/commuting 341/152/31/260 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=24 Chase=1564 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=24/0/0/0 Chase=1564/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=1856 live=12 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=6965 avg=11.6 max=23 | relationships total=2156 avg=3.6 max=13 | gossip calls=712 site-additions=440 | new contact edges=92
+RESOURCE MAP dedicated food sites avg/max 5.7/9 | water infrastructure sites avg/max 2.3/4
+RELATIONSHIPS directed=2156 living=2097 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=184 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.462/0.603/0.457/0.000/0.000/0.389
+EVENTS total=1540 in-memory=1540 older-overwritten=0 entities=922
+
+[SIM DAY 1 13:00 | total wall 0.09s | total sim 25200 sec | last interval 0.01s, 3600 sim-sec (259432 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 500 | zombies inside 0 | entries/exits 296/392 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/7) (6,1 2/0/1) (4,3 30/0/1) (3,4 110/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/0/1/0 | affected 5km cells 4/64 | farthest active zombie 14.2 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 587/1/0/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 5 | state changes 26
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.519 (>=.70/full 367/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.411 (>=.70/full 86/22; water reserve 4.2 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.51/0.00/0.67
+FOOD      current: sites 50047 + alive carry 324 + dead carry 5 = 50376 | expected: start 50371 + produced 231 - eaten 226 = 50376 | balance delta 0
+          scavenged 20 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 6 | home pantry 202 | public sites 18 | shared between people 0
+          on-site stocks: household 13333 | public retail/service 32989 | farms/food processing 3725
+WATER     current: sites 52543 + alive carry 1000 + dead carry 13 = 53556 | expected: start 54459 + produced 0 - drunk 903 = 53556 | balance delta 0
+          water transfers collected 1092 (sites to people) | drank 903 liters: carried/home/public 79/807/17
+          on-site stocks: household 14690 | springs/wells 1959 | utility 3594 | other public sites 32300
+FARM INPUT seed units sites/carry 21427/0/0 - open 1.3191 = 21425.68 | start 21428 - used 1 - open 1.3191 = 21425.68 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/6/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 12/9 |            all: Commute=5 Work=6 Drink=1
+           on-shift actions: Commute=5 Work=6 Drink=1
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 9 | started 30 | stalled/failed 3
+AI        survivor updates 8347 total (13.9/person; +1732 this interval, 2.89/person) / 600 people | zombie updates 2996 (+1200 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=8944 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=369 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=2996 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.7 | survivor-state 4.0 | survivor-AI 10.5 | survivor-resolve 15.0 | zombie-AI 4.9 | zombie-resolve 1.1
+ACTIONS active: Flee=1 Fight=0 Hide=2 Eat=15 Rest=127 Scavenge=19 HelpAlly=0 JoinGroup=0 Explore=2 Commute=172 Work=132 ShareFood=0 Drink=120 | update events: Flee=4274 Fight=3 Hide=152 Eat=225 Rest=705 Scavenge=387 HelpAlly=0 JoinGroup=0 Explore=24 Commute=1406 Work=227 ShareFood=0 Drink=944
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=4274/0/0/0 Fight=1/2/0/0 Hide=150/2/0/0 Eat=223/0/2/0 Rest=687/0/0/14 Scavenge=385/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=24/0/0/0 Commute=1406/0/0/0 Work=227/0/0/0 ShareFood=0/0/0/0 Drink=895/0/9/40
+WORK      active hours 236.6 | study hours 5.0 | staffed farm-site hours 20.9 | farm meals 231 | seed/feed units used 1/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=61.7 Retail=20.9 Manufacturing=6.0 Transportation=23.9 Agriculture=20.9 Animal care=30.8 Public safety=18.9 Utilities=6.0 Office=18.9 Repair=27.8 Hospitality=1.0
+          attendance now on-shift/within-10m/working/commuting 341/205/132/172 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=24 Chase=2764 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=24/0/0/0 Chase=2764/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=2413 live=17 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=7183 avg=12.0 max=25 | relationships total=2218 avg=3.7 max=13 | gossip calls=835 site-additions=714 | new contact edges=123
+RESOURCE MAP dedicated food sites avg/max 5.9/10 | water infrastructure sites avg/max 2.3/5
+RELATIONSHIPS directed=2218 living=2159 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=246 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.450/0.598/0.445/0.000/0.000/0.380
+EVENTS total=1636 in-memory=1636 older-overwritten=0 entities=922
+
+[SIM DAY 1 14:00 | total wall 0.11s | total sim 28800 sec | last interval 0.01s, 3600 sim-sec (257243 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 533 | zombies inside 0 | entries/exits 332/395 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/7) (6,1 2/0/1) (4,3 31/0/1) (3,4 114/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/0/1/0 | affected 5km cells 4/64 | farthest active zombie 17.2 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 587/0/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 6 | state changes 27
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.579 (>=.70/full 354/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.424 (>=.70/full 221/11; water reserve 4.3 days, <=3/depleted 3/0) | HP 1.000 | fatigue/stress/morale 0.56/0.00/0.72
+FOOD      current: sites 50103 + alive carry 317 + dead carry 5 = 50425 | expected: start 50371 + produced 294 - eaten 240 = 50425 | balance delta 0
+          scavenged 22 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 15 | home pantry 203 | public sites 22 | shared between people 0
+          on-site stocks: household 13331 | public retail/service 32988 | farms/food processing 3784
+WATER     current: sites 52449 + alive carry 975 + dead carry 13 = 53437 | expected: start 54459 + produced 0 - drunk 1022 = 53437 | balance delta 0
+          water transfers collected 1101 (sites to people) | drank 1022 liters: carried/home/public 113/885/24
+          on-site stocks: household 14612 | springs/wells 1956 | utility 3593 | other public sites 32288
+FARM INPUT seed units sites/carry 21427/0/0 - open 1.9611 = 21425.04 | start 21428 - used 1 - open 1.9611 = 21425.04 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/6/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 11/10 |            all: Eat=2 JoinGroup=1 Commute=3 Work=6
+           on-shift actions: Eat=2 Commute=3 Work=6
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 12 | started 36 | stalled/failed 4
+AI        survivor updates 10037 total (16.7/person; +1690 this interval, 2.82/person) / 600 people | zombie updates 4196 (+1200 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=10634 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=669 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=4196 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.8 | survivor-state 5.0 | survivor-AI 12.6 | survivor-resolve 16.7 | zombie-AI 6.3 | zombie-resolve 1.2
+ACTIONS active: Flee=1 Fight=0 Hide=2 Eat=118 Rest=167 Scavenge=17 HelpAlly=0 JoinGroup=1 Explore=0 Commute=140 Work=71 ShareFood=0 Drink=73 | update events: Flee=5474 Fight=3 Hide=152 Eat=237 Rest=739 Scavenge=406 HelpAlly=0 JoinGroup=0 Explore=26 Commute=1578 Work=359 ShareFood=0 Drink=1063
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=5474/0/0/0 Fight=1/2/0/0 Hide=150/2/0/0 Eat=234/0/2/1 Rest=721/0/0/14 Scavenge=404/0/0/0 HelpAlly=0/0/0/0 JoinGroup=0/0/0/0 Explore=26/0/0/0 Commute=1578/0/0/0 Work=359/0/0/0 ShareFood=0/0/0/0 Drink=1012/0/11/40
+WORK      active hours 318.6 | study hours 55.0 | staffed farm-site hours 26.9 | farm meals 294 | seed/feed units used 1/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=84.7 Retail=33.9 Food service=1.0 Manufacturing=7.0 Transportation=27.9 Agriculture=26.9 Animal care=38.8 Public safety=30.9 Utilities=9.0 Office=23.9 Repair=32.8 Hospitality=2.0
+          attendance now on-shift/within-10m/working/commuting 333/245/71/139 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=24 Chase=3964 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=24/0/0/0 Chase=3964/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=2958 live=5 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=7397 avg=12.3 max=27 | relationships total=2292 avg=3.8 max=15 | gossip calls=971 site-additions=1019 | new contact edges=160
+RESOURCE MAP dedicated food sites avg/max 6.0/10 | water infrastructure sites avg/max 2.4/5
+RELATIONSHIPS directed=2292 living=2233 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=320 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.437/0.592/0.430/0.000/0.000/0.369
+EVENTS total=1796 in-memory=1796 older-overwritten=0 entities=922
+
+[SIM DAY 1 15:00 | total wall 0.12s | total sim 32400 sec | last interval 0.01s, 3600 sim-sec (284558 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 530 | zombies inside 0 | entries/exits 350/416 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/7) (6,1 2/0/1) (4,3 34/0/1) (3,4 102/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 9/0/1/0 | affected 5km cells 4/64 | farthest active zombie 20.0 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 587/0/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 7 | state changes 27
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.516 (>=.70/full 241/0; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.481 (>=.70/full 192/18; water reserve 4.2 days, <=3/depleted 5/0) | HP 1.000 | fatigue/stress/morale 0.57/0.00/0.75
+FOOD      current: sites 50141 + alive carry 224 + dead carry 5 = 50370 | expected: start 50371 + produced 356 - eaten 357 = 50370 | balance delta 0
+          scavenged 22 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 112 | home pantry 214 | public sites 31 | shared between people 0
+          on-site stocks: household 13316 | public retail/service 32979 | farms/food processing 3846
+WATER     current: sites 52414 + alive carry 964 + dead carry 13 = 53391 | expected: start 54459 + produced 0 - drunk 1068 = 53391 | balance delta 0
+          water transfers collected 1125 (sites to people) | drank 1068 liters: carried/home/public 148/893/27
+          on-site stocks: household 14589 | springs/wells 1953 | utility 3593 | other public sites 32279
+FARM INPUT seed units sites/carry 21426/0/0 - open 1.5804 = 21424.42 | start 21428 - used 2 - open 1.5804 = 21424.42 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/7/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 11/10 |            all: Eat=3 Rest=1 Work=7 Drink=1
+           on-shift actions: Eat=3 Work=7 Drink=1
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 14 | started 41 | stalled/failed 4
+AI        survivor updates 11722 total (19.5/person; +1685 this interval, 2.81/person) / 600 people | zombie updates 5396 (+1200 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=12319 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=969 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=5396 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 0.9 | survivor-state 5.9 | survivor-AI 14.6 | survivor-resolve 17.5 | zombie-AI 7.6 | zombie-resolve 1.4
+ACTIONS active: Flee=1 Fight=0 Hide=0 Eat=204 Rest=155 Scavenge=22 HelpAlly=0 JoinGroup=0 Explore=1 Commute=15 Work=24 ShareFood=0 Drink=168 | update events: Flee=6674 Fight=3 Hide=154 Eat=354 Rest=832 Scavenge=423 HelpAlly=0 JoinGroup=1 Explore=26 Commute=1718 Work=430 ShareFood=0 Drink=1107
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=6674/0/0/0 Fight=1/2/0/0 Hide=150/4/0/0 Eat=350/0/3/1 Rest=814/0/0/14 Scavenge=421/0/0/0 HelpAlly=0/0/0/0 JoinGroup=1/0/0/0 Explore=26/0/0/0 Commute=1718/0/0/0 Work=430/0/0/0 ShareFood=0/0/0/0 Drink=1055/0/12/40
+WORK      active hours 352.6 | study hours 92.0 | staffed farm-site hours 32.9 | farm meals 356 | seed/feed units used 2/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=89.7 Retail=37.9 Food service=2.0 Manufacturing=7.0 Transportation=27.9 Agriculture=32.9 Animal care=42.8 Public safety=35.9 Utilities=12.0 Office=26.9 Repair=35.8 Hospitality=2.0
+          attendance now on-shift/within-10m/working/commuting 170/136/24/12 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=24 Chase=5164 Attack=122 Investigate=2 Hunt=84 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=24/0/0/0 Chase=5164/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=81/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=3502 live=4 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=7599 avg=12.7 max=28 | relationships total=2338 avg=3.9 max=15 | gossip calls=1117 site-additions=1310 | new contact edges=183
+RESOURCE MAP dedicated food sites avg/max 6.1/10 | water infrastructure sites avg/max 2.5/5
+RELATIONSHIPS directed=2338 living=2279 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=366 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.430/0.589/0.422/0.000/0.000/0.363
+EVENTS total=1873 in-memory=1873 older-overwritten=0 entities=922
+
+[SIM DAY 1 16:00 | total wall 0.13s | total sim 36000 sec | last interval 0.01s, 3600 sim-sec (258615 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 532 | zombies inside 0 | entries/exits 358/422 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/3) (3,4 104/0/2) (5,4 1/0/2) (7,0 2/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 7/2/0/1 | affected 5km cells 6/64 | farthest active zombie 22.8 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 587/0/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 8 | state changes 27
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.334 (>=.70/full 46/45; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.386 (>=.70/full 156/108; water reserve 4.3 days, <=3/depleted 2/0) | HP 1.000 | fatigue/stress/morale 0.57/0.00/0.73
+FOOD      current: sites 50200 + alive carry 37 + dead carry 5 = 50242 | expected: start 50371 + produced 430 - eaten 559 = 50242 | balance delta 0
+          scavenged 23 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 300 | home pantry 220 | public sites 39 | shared between people 0
+          on-site stocks: household 13310 | public retail/service 32971 | farms/food processing 3919
+WATER     current: sites 52333 + alive carry 876 + dead carry 13 = 53222 | expected: start 54459 + produced 0 - drunk 1237 = 53222 | balance delta 0
+          water transfers collected 1128 (sites to people) | drank 1237 liters: carried/home/public 239/971/27
+          on-site stocks: household 14511 | springs/wells 1953 | utility 3593 | other public sites 32276
+FARM INPUT seed units sites/carry 21426/0/0 - open 2.3290 = 21423.67 | start 21428 - used 2 - open 2.3290 = 21423.67 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 5/4 |            all: Rest=5 JoinGroup=1 Commute=1 Work=3 Drink=2
+           on-shift actions: Commute=1 Work=3 Drink=1
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 13 | started 46 | stalled/failed 6
+AI        survivor updates 13428 total (22.4/person; +1706 this interval, 2.84/person) / 600 people | zombie updates 6601 (+1205 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=14025 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=1269 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=6601 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 1.0 | survivor-state 6.8 | survivor-AI 16.6 | survivor-resolve 19.8 | zombie-AI 9.0 | zombie-resolve 1.5
+ACTIONS active: Flee=1 Fight=0 Hide=0 Eat=68 Rest=234 Scavenge=30 HelpAlly=0 JoinGroup=1 Explore=3 Commute=34 Work=65 ShareFood=0 Drink=154 | update events: Flee=7874 Fight=3 Hide=154 Eat=557 Rest=906 Scavenge=445 HelpAlly=0 JoinGroup=1 Explore=27 Commute=1733 Work=454 ShareFood=0 Drink=1274
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=7874/0/0/0 Fight=1/2/0/0 Hide=150/4/0/0 Eat=552/0/4/1 Rest=888/0/0/14 Scavenge=443/0/0/0 HelpAlly=0/0/0/0 JoinGroup=1/0/0/0 Explore=27/0/0/0 Commute=1733/0/0/0 Work=454/0/0/0 ShareFood=0/0/0/0 Drink=1222/0/12/40
+WORK      active hours 376.6 | study hours 92.0 | staffed farm-site hours 39.9 | farm meals 430 | seed/feed units used 2/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=95.7 Retail=37.9 Food service=2.0 Manufacturing=8.0 Transportation=30.9 Agriculture=39.9 Animal care=44.8 Public safety=36.9 Utilities=14.0 Office=27.9 Repair=35.8 Hospitality=3.0
+          attendance now on-shift/within-10m/working/commuting 128/93/65/27 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=28 Chase=6364 Attack=122 Investigate=2 Hunt=85 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=28/0/0/0 Chase=6364/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=82/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=4044 live=2 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=7788 avg=13.0 max=28 | relationships total=2366 avg=3.9 max=16 | gossip calls=1273 site-additions=1576 | new contact edges=197
+RESOURCE MAP dedicated food sites avg/max 6.2/10 | water infrastructure sites avg/max 2.5/5
+RELATIONSHIPS directed=2366 living=2307 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=394 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.426/0.587/0.417/0.000/0.000/0.359
+EVENTS total=2057 in-memory=2057 older-overwritten=0 entities=922
+
+[SIM DAY 1 17:00 | total wall 0.15s | total sim 39600 sec | last interval 0.01s, 3600 sim-sec (269755 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 532 | zombies inside 0 | entries/exits 369/433 | stair-floor changes 72
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 23/10/0) (5,4 1/0/3) (7,0 2/0/1) (3,2 0/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/0 | active zombies: 3/6/0/1 | affected 5km cells 9/64 | farthest active zombie 25.7 km
+OUTBREAK  infected alive 0 (0 symptomatic) | bite attempts 98 | infections total 10 (initial cases 4; by bites 6)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 587/0/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 9 | state changes 27
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/0/1/1/0/0 | evidence events 62
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 1/0/0 (unconfirmed mean confidence 0.764) | learned/rumors/corroborated/confirmed 19/2/0/0
+          bite outcomes: new infections 6 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 98 (uninfected/infected targets 8/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.3 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.333 (>=.70/full 18/17; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.272 (>=.70/full 63/16; water reserve 4.3 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.57/0.00/0.74
+FOOD      current: sites 50183 + alive carry 15 + dead carry 5 = 50203 | expected: start 50371 + produced 453 - eaten 621 = 50203 | balance delta 0
+          scavenged 25 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 324 | home pantry 254 | public sites 43 | shared between people 0
+          on-site stocks: household 13276 | public retail/service 32966 | farms/food processing 3941
+WATER     current: sites 52309 + alive carry 767 + dead carry 13 = 53089 | expected: start 54459 + produced 0 - drunk 1370 = 53089 | balance delta 0
+          water transfers collected 1134 (sites to people) | drank 1370 liters: carried/home/public 354/986/30
+          on-site stocks: household 14495 | springs/wells 1950 | utility 3593 | other public sites 32271
+FARM INPUT seed units sites/carry 21426/0/0 - open 2.5674 = 21423.43 | start 21428 - used 2 - open 2.5674 = 21423.43 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/3/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 4/4 |            all: Rest=5 JoinGroup=1 Commute=1 Work=3 Drink=2
+           on-shift actions: Commute=1 Work=3
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2210/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/0
+FOOD PLAN active 9 | started 48 | stalled/failed 6
+AI        survivor updates 15035 total (25.1/person; +1607 this interval, 2.68/person) / 600 people | zombie updates 7807 (+1206 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=15632 threat=786 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=1569 sound=0 witness=7 reanimation=0 | superseded=800 stale-discarded=807 compactions=0 max-queue=639
+SCHED zombie   queued routine=7807 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 1.1 | survivor-state 7.8 | survivor-AI 18.8 | survivor-resolve 21.0 | zombie-AI 10.5 | zombie-resolve 1.8
+ACTIONS active: Flee=1 Fight=0 Hide=2 Eat=39 Rest=294 Scavenge=38 HelpAlly=0 JoinGroup=1 Explore=6 Commute=38 Work=44 ShareFood=0 Drink=127 | update events: Flee=9074 Fight=3 Hide=154 Eat=619 Rest=987 Scavenge=475 HelpAlly=0 JoinGroup=2 Explore=30 Commute=1767 Work=519 ShareFood=0 Drink=1405
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=9074/0/0/0 Fight=1/2/0/0 Hide=150/4/0/0 Eat=614/0/4/1 Rest=969/0/0/14 Scavenge=473/0/0/0 HelpAlly=0/0/0/0 JoinGroup=2/0/0/0 Explore=30/0/0/0 Commute=1767/0/0/0 Work=519/0/0/0 ShareFood=0/0/0/0 Drink=1352/0/13/40
+WORK      active hours 441.6 | study hours 92.0 | staffed farm-site hours 42.9 | farm meals 453 | seed/feed units used 2/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=111.7 Retail=43.9 Food service=5.0 Manufacturing=9.0 Transportation=38.9 Agriculture=42.9 Animal care=51.8 Public safety=49.9 Utilities=16.0 Office=31.9 Repair=36.8 Hospitality=4.0
+          attendance now on-shift/within-10m/working/commuting 88/70/44/29 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=1 Attack=0 Investigate=0 Hunt=0 Herd=0 | update events: Wander=33 Chase=7564 Attack=122 Investigate=2 Hunt=86 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=33/0/0/0 Chase=7564/0/0/0 Attack=98/13/0/11 Investigate=2/0/0/0 Hunt=83/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=4588 live=4 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=7970 avg=13.3 max=28 | relationships total=2404 avg=4.0 max=17 | gossip calls=1422 site-additions=1845 | new contact edges=216
+RESOURCE MAP dedicated food sites avg/max 6.3/10 | water infrastructure sites avg/max 2.6/5
+RELATIONSHIPS directed=2404 living=2345 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=432 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.420/0.584/0.411/0.000/0.000/0.354
+EVENTS total=2211 in-memory=2211 older-overwritten=0 entities=922
+
+[SIM DAY 1 18:00 | total wall 0.16s | total sim 43200 sec | last interval 0.01s, 3600 sim-sec (248257 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 526 | zombies inside 0 | entries/exits 375/445 | stair-floor changes 79
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/0) (5,4 1/0/3) (7,0 2/1/1) (3,2 0/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/1 | active zombies: 3/6/0/1 | affected 5km cells 9/64 | farthest active zombie 27.9 km
+OUTBREAK  infected alive 1 (0 symptomatic) | bite attempts 99 | infections total 11 (initial cases 4; by bites 7)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 586/1/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 10 | state changes 28
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/1/1/2/0/0 | evidence events 64
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 2/0/0 (unconfirmed mean confidence 0.754) | learned/rumors/corroborated/confirmed 19/3/0/0
+          bite outcomes: new infections 7 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 99 (uninfected/infected targets 9/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.4 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.391 (>=.70/full 17/14; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.286 (>=.70/full 62/43; water reserve 4.3 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.54/0.00/0.73
+FOOD      current: sites 50182 + alive carry 18 + dead carry 5 = 50205 | expected: start 50371 + produced 477 - eaten 643 = 50205 | balance delta 0
+          scavenged 30 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 326 | home pantry 272 | public sites 45 | shared between people 0
+          on-site stocks: household 13254 | public retail/service 32964 | farms/food processing 3964
+WATER     current: sites 52240 + alive carry 732 + dead carry 13 = 52985 | expected: start 54459 + produced 0 - drunk 1474 = 52985 | balance delta 0
+          water transfers collected 1146 (sites to people) | drank 1474 liters: carried/home/public 401/1042/31
+          on-site stocks: household 14439 | springs/wells 1944 | utility 3593 | other public sites 32264
+FARM INPUT seed units sites/carry 21426/0/0 - open 2.8058 = 21423.19 | start 21428 - used 2 - open 2.8058 = 21423.19 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/1/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 2/2 |            all: Rest=8 JoinGroup=1 Work=1 Drink=2
+           on-shift actions: Work=1 Drink=1
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2209/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/1
+FOOD PLAN active 10 | started 54 | stalled/failed 6
+AI        survivor updates 16643 total (27.7/person; +1608 this interval, 2.68/person) / 600 people | zombie updates 9007 (+1200 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=17240 threat=787 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=1869 sound=0 witness=7 reanimation=0 | superseded=801 stale-discarded=808 compactions=0 max-queue=639
+SCHED zombie   queued routine=9007 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 1.2 | survivor-state 8.9 | survivor-AI 21.1 | survivor-resolve 22.7 | zombie-AI 12.0 | zombie-resolve 2.0
+ACTIONS active: Flee=1 Fight=0 Hide=3 Eat=62 Rest=297 Scavenge=64 HelpAlly=0 JoinGroup=1 Explore=7 Commute=13 Work=18 ShareFood=0 Drink=124 | update events: Flee=10275 Fight=3 Hide=154 Eat=641 Rest=1140 Scavenge=513 HelpAlly=0 JoinGroup=3 Explore=36 Commute=1805 Work=563 ShareFood=0 Drink=1510
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=10275/0/0/0 Fight=1/2/0/0 Hide=150/4/0/0 Eat=636/0/4/1 Rest=1122/0/0/14 Scavenge=511/0/0/0 HelpAlly=0/0/0/0 JoinGroup=3/0/0/0 Explore=36/0/0/0 Commute=1805/0/0/0 Work=563/0/0/0 ShareFood=0/0/0/0 Drink=1456/0/14/40
+WORK      active hours 485.6 | study hours 92.0 | staffed farm-site hours 45.9 | farm meals 477 | seed/feed units used 2/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=122.7 Retail=46.9 Food service=7.0 Manufacturing=10.0 Transportation=41.9 Agriculture=45.9 Animal care=56.8 Public safety=59.9 Utilities=17.0 Office=34.9 Repair=36.8 Hospitality=6.0
+          attendance now on-shift/within-10m/working/commuting 47/40/18/7 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=0 Attack=1 Investigate=0 Hunt=0 Herd=0 | update events: Wander=33 Chase=8763 Attack=123 Investigate=2 Hunt=86 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=33/0/0/0 Chase=8763/0/0/0 Attack=99/13/0/11 Investigate=2/0/0/0 Hunt=83/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=5138 live=10 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=8098 avg=13.5 max=28 | relationships total=2418 avg=4.0 max=19 | gossip calls=1559 site-additions=2029 | new contact edges=223
+RESOURCE MAP dedicated food sites avg/max 6.4/11 | water infrastructure sites avg/max 2.6/5
+RELATIONSHIPS directed=2418 living=2359 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=446 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.419/0.583/0.409/0.000/0.000/0.353
+EVENTS total=2332 in-memory=2332 older-overwritten=0 entities=922
+
+Final: 590 alive, 10 dead (seed 1337) | zombies alive: 10 (walkers 6, runners 4, brutes 0) | zombies killed: 0
+
+Trait averages    alive   dead
+  courage         0.52    0.53
+  empathy         0.51    0.57
+  aggression      0.50    0.54
+  caution         0.47    0.48
+  sociability     0.50    0.52
+  greed           0.50    0.44
+  fitness         0.50    0.43
+  awareness       0.51    0.48
+
+Simulation clock: day 1, 18:00 (Dusk, daylight 0.50)
+
+[FINAL DAY 1 18:00 | total wall 0.16s | total sim 43200 sec | last interval 0.00s, 0 sim-sec (0 sim-sec/wall-sec)]
+PEOPLE    alive 590 / 600 | deaths 10 (infection 3, zombie 7, starvation 0, dehydration 0, other 0)
+BUILDINGS survivors inside 526 | zombies inside 0 | entries/exits 375/445 | stair-floor changes 79
+SPREAD    top 5 km cells [x,y alive/ever-infected/zombies]: (4,4 24/10/0) (5,4 1/0/3) (7,0 2/1/1) (3,2 0/0/1)
+REACH     infection origins by hospital range <5/<10/<20/>20 km: 10/0/0/1 | active zombies: 3/6/0/1 | affected 5km cells 9/64 | farthest active zombie 27.9 km
+OUTBREAK  infected alive 1 (0 symptomatic) | bite attempts 99 | infections total 11 (initial cases 4; by bites 7)
+CRISIS    awareness avg 0.004 | routine/concerned/alerted/survival 586/1/1/2 | evacuating now 1 | evacuation starts/completions 6/0 | rumor transfers 10 | state changes 28
+          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation 2/1/1/1/1/1/2/0/0 | evidence events 64
+LEARNING  direct zombie-threat/bite-transmission/reanimation 2/0/0 | ever heard as rumor 2/0/0 (unconfirmed mean confidence 0.754) | learned/rumors/corroborated/confirmed 19/3/0/0
+          bite outcomes: new infections 7 | failed infection rolls 2 | repeat bites on already infected 90
+          bite ledger deltas total/first-rolls/repeats 0/0/0 (all zero means balanced)
+          infected bodies waiting 0 | risen 10 | zombies alive 10 | zombies killed 0 | zombie records 10 | infection accounting remainder 0
+COMBAT    survivor melee: moves 0 (stairs 0) | strike checks 1 | hits 1 (100.0%) | misses 0 | zombie damage 0.0 | kills 0 | no target/dead 2/0
+          firearms: shots 0 | hits/misses 0/0 | damage 0.0 | kills 0
+          zombie melee: connected bites 99 (uninfected/infected targets 9/90) | no prey/dead/out of reach/cooldown 0/13/10/1 | retargets after death 6 | human damage 7.4 | lethal bites 7
+          same-sim-second pile-ons: victim-seconds with 2+ zombies 16 | extra connected bites 24 | max attackers on one victim 4 | duplicate same-zombie bites/due events 0/0 | bite audit mismatches 0
+NEEDS     hunger 0.391 (>=.70/full 17/14; food reserve 17.3 days, <=3/depleted 0/0) | thirst 0.286 (>=.70/full 62/43; water reserve 4.3 days, <=3/depleted 0/0) | HP 1.000 | fatigue/stress/morale 0.54/0.00/0.73
+FOOD      current: sites 50182 + alive carry 18 + dead carry 5 = 50205 | expected: start 50371 + produced 477 - eaten 643 = 50205 | balance delta 0
+          scavenged 30 (transfer, not new food) | resource disputes 0 | initial zombies 0 | zombies risen this run 10 | zombie records dead 0
+          meals by source: carried 326 | home pantry 272 | public sites 45 | shared between people 0
+          on-site stocks: household 13254 | public retail/service 32964 | farms/food processing 3964
+WATER     current: sites 52240 + alive carry 732 + dead carry 13 = 52985 | expected: start 54459 + produced 0 - drunk 1474 = 52985 | balance delta 0
+          water transfers collected 1146 (sites to people) | drank 1474 liters: carried/home/public 401/1042/31
+          on-site stocks: household 14439 | springs/wells 1944 | utility 3593 | other public sites 32264
+WATER ACCESS (final snapshot; source stock may be outside a household):
+          living people 590 | carrying/home stock/current building 357/590/458 | known-water sites avg/max 2.6/5 | nearest known stocked site <1/<5/<15/>15km/no stock 108/307/157/4/14 | mean nearest 3568m
+          reserve=0 people 0 | carrying/home stock/current building 0/0/0 | known-water sites avg/max 0.0/0 | nearest known stocked site <1/<5/<15/>15km/no stock 0/0/0/0/0 | mean nearest 0m
+FOOD ACCESS (living people with zero food reserve): 0 | carrying/home stock 0/0 | nearest known stocked source <1/<5/<15/>15km/no stock 0/0/0/0/0
+FARM INPUT seed units sites/carry 21426/0/0 - open 2.8058 = 21423.19 | start 21428 - used 2 - open 2.8058 = 21423.19 (delta 0.000000) | feed units 200000/0/0 - open 0.0000 = 200000.00 | start 200000 - used 0 - open 0.0000 = 200000.00 (delta 0.000000)
+          supplier transfers: seed collected/delivered 0/0 | feed collected/delivered 0/0
+FARM OPS   crop sites 14 (low/empty 0/0) | poultry sites 0 (low/empty 0/0, no livestock 0)
+           alive farm workers assigned/working/resupply/carrying 12/1/0/0 | suppliers seed=1 (20000 units) feed=4 (200000 units)
+           farm shift attendance on-shift/at-work 2/2 |            all: Rest=8 JoinGroup=1 Work=1 Drink=2
+           on-shift actions: Work=1 Drink=1
+SUPPLIES  armed survivors 10 | rounds carried/site 165/6196 | weapons at sites 70 | medical/tools/materials at sites 719/2209/1369
+          scavenged weapons/ammo/medical/tools 0/0/1/1
+FOOD PLAN active 10 | started 54 | stalled/failed 6
+AI        survivor updates 16643 total (27.7/person; +0 this interval, 0.00/person) / 600 people | zombie updates 9007 (+0 this interval) / 10 records | background interval 3600 sim-seconds
+SCHED survivor queued routine=17240 threat=787 sound=0 witness=14 reanimation=0 | coalesced routine=0 threat=1869 sound=0 witness=7 reanimation=0 | superseded=801 stale-discarded=808 compactions=0 max-queue=639
+SCHED zombie   queued routine=9007 threat=0 sound=1 witness=0 reanimation=10 | coalesced routine=0 threat=0 sound=0 witness=0 reanimation=0 | superseded=1 stale-discarded=1 compactions=0 max-queue=10
+PHASE ms cumulative: world-maintenance 1.2 | survivor-state 8.9 | survivor-AI 21.1 | survivor-resolve 22.7 | zombie-AI 12.0 | zombie-resolve 2.0
+ACTIONS active: Flee=1 Fight=0 Hide=3 Eat=62 Rest=297 Scavenge=64 HelpAlly=0 JoinGroup=1 Explore=7 Commute=13 Work=18 ShareFood=0 Drink=124 | update events: Flee=10275 Fight=3 Hide=154 Eat=641 Rest=1140 Scavenge=513 HelpAlly=0 JoinGroup=3 Explore=36 Commute=1805 Work=563 ShareFood=0 Drink=1510
+ACTION outcomes (progress/no-target/no-resource/no-effect): Flee=10275/0/0/0 Fight=1/2/0/0 Hide=150/4/0/0 Eat=636/0/4/1 Rest=1122/0/0/14 Scavenge=511/0/0/0 HelpAlly=0/0/0/0 JoinGroup=3/0/0/0 Explore=36/0/0/0 Commute=1805/0/0/0 Work=563/0/0/0 ShareFood=0/0/0/0 Drink=1456/0/14/40
+WORK      active hours 485.6 | study hours 92.0 | staffed farm-site hours 45.9 | farm meals 477 | seed/feed units used 2/0 | workplace treatments 0
+          work hours by occupation: Healthcare=0.0 Education=122.7 Retail=46.9 Food service=7.0 Manufacturing=10.0 Transportation=41.9 Agriculture=45.9 Animal care=56.8 Public safety=59.9 Utilities=17.0 Office=34.9 Repair=36.8 Hospitality=6.0
+          attendance now on-shift/within-10m/working/commuting 47/40/18/7 | home-work distance avg/max 5556/25449m, >5km 168/348
+
+ZOMBIE ACTIONS active: Wander=9 Chase=0 Attack=1 Investigate=0 Hunt=0 Herd=0 | update events: Wander=33 Chase=8763 Attack=123 Investigate=2 Hunt=86 Herd=0 | outcomes (progress/no-target/no-resource/no-effect): Wander=33/0/0/0 Chase=8763/0/0/0 Attack=99/13/0/11 Investigate=2/0/0/0 Hunt=83/3/0/0 Herd=0/0/0/0
+NOISE total-emitted=5138 live=10 peak-live=26 grid-builds=1
+KNOWLEDGE known-sites total=8098 avg=13.5 max=28 | relationships total=2418 avg=4.0 max=19 | gossip calls=1559 site-additions=2029 | new contact edges=223
+RESOURCE MAP dedicated food sites avg/max 6.4/11 | water infrastructure sites avg/max 2.6/5
+RELATIONSHIPS directed=2418 living=2359 | family=1104 (relative=176 extended-kin=24 partner=74 parent/child=602 sibling=252 roommate=120) | friend=114 coworker=388 classmate=262 neighbor=138 acquaintance-only=446 | trusted=824 strained=0 | mean familiarity/trust/closeness/fear/resentment/obligation=0.419/0.583/0.409/0.000/0.000/0.353
+EVENTS total=2332 in-memory=2332 older-overwritten=0 entities=922
+OpenMP worker threads: 4
+
+Survivor time per action:
+  Flee           0.1%
+  Fight          0.0%
+  Hide           0.1%
+  Eat            9.6%
+  Rest          15.8%
+  Scavenge       6.5%
+  HelpAlly       0.0%
+  JoinGroup      0.0%
+  Explore        0.7%
+  Commute       26.0%
+  Work           8.4%
+  ShareFood      0.0%
+  Drink         32.9%
+
+Survivor action results (calls / progress / no-target / no-resource / no-effect):
+  Flee         10275 / 10275 / 0 / 0 / 0
+  Fight        3 / 1 / 2 / 0 / 0
+  Hide         154 / 150 / 4 / 0 / 0
+  Eat          641 / 636 / 0 / 4 / 1
+  Rest         1136 / 1122 / 0 / 0 / 14
+  Scavenge     511 / 511 / 0 / 0 / 0
+  HelpAlly     0 / 0 / 0 / 0 / 0
+  JoinGroup    3 / 3 / 0 / 0 / 0
+  Explore      36 / 36 / 0 / 0 / 0
+  Commute      1805 / 1805 / 0 / 0 / 0
+  Work         563 / 563 / 0 / 0 / 0
+  ShareFood    0 / 0 / 0 / 0 / 0
+  Drink        1510 / 1456 / 0 / 14 / 40
+
+Zombie time per action:
+  Wander        78.5%
+  Chase         11.8%
+  Attack         0.3%
+  Investigate    0.0%
+  Hunt           9.4%
+  Herd           0.0%
+
+Zombie action results (calls / progress / no-target / no-resource / no-effect):
+  Wander       33 / 33 / 0 / 0 / 0
+  Chase        8763 / 8763 / 0 / 0 / 0
+  Attack       123 / 99 / 13 / 0 / 11
+  Investigate  2 / 2 / 0 / 0 / 0
+  Hunt         86 / 83 / 3 / 0 / 0
+  Herd         0 / 0 / 0 / 0 / 0
+Event stream: .events.jsonl (complete: 2332 events)
+World snapshot: .snapshot.jsonl (600 survivors, 10 zombie records, 312 sites)

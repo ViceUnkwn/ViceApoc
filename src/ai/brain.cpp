@@ -12,7 +12,7 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
                           dist2(s.pos, w.loot[s.homeSite].pos) < 3600.f && w.loot[s.homeSite].waterStock > 0;
     bool buildingWater = s.buildingSite >= 0 && s.buildingSite < static_cast<int>(w.loot.size()) &&
                          w.loot[s.buildingSite].waterStock > 0;
-    const bool onShift = !s.crisisEvacuating &&
+    const bool onShift = !s.crisisEvacuating && !s.shelteringFromWork(w.simSeconds) &&
         (s.lifeStatus == LifeStatus::Employed || s.lifeStatus == LifeStatus::Student) &&
         s.workSite >= 0 && s.workSite < static_cast<int>(w.loot.size()) &&
         (s.nightShift ? (w.hourOfDay() >= s.shiftStartHour || w.hourOfDay() < s.shiftEndHour)

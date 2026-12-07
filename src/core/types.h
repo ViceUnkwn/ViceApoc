@@ -370,6 +370,10 @@ struct Survivor {
     bool inpatient = false;
     bool crisisEvacuating = false;
     std::uint64_t crisisEvacuationStartSeconds = 0;
+    // After an evacuation ends (home reached or abandoned) the person stays off
+    // the job until this time, instead of walking out the door and re-evacuating.
+    std::uint64_t crisisShelterUntilSeconds = 0;
+    bool shelteringFromWork(std::uint64_t now) const { return now < crisisShelterUntilSeconds; }
     float outbreakAwareness = 0.f;
     CrisisState crisisState = CrisisState::Routine;
     std::uint16_t outbreakEvidence = 0;

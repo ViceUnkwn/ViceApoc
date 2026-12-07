@@ -425,8 +425,10 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
             case WeaponKind::Rifle: firearmRange = 55.f; firearmDamage = .68f; firearmNoise = 4.4f; break;
             default: break;
             }
+            // Armed survivors keep shooting when a zombie closes to melee range
+            // (with a grappling penalty) instead of dropping to bare-hand blows.
             if (sameSpace && firearmRange > 0.f && s.ammunition > 0 &&
-                distance > 1.8f && distance <= firearmRange) {
+                distance <= firearmRange) {
                 constexpr std::uint64_t shotCooldown = 2 * SIM_SECONDS_PER_TICK;
                 if (s.lastShotSeconds != 0 && w.simSeconds < s.lastShotSeconds + shotCooldown)
                     return ActionOutcome::NoEffect;
@@ -436,8 +438,9 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                 const float training = s.skills[static_cast<int>(Skill::Security)];
                 const float awareness = s.skills[static_cast<int>(Skill::Awareness)];
                 const float distanceFactor = 1.f - .35f * distance / firearmRange;
+                const float closeQuartersMul = distance <= 1.8f ? .85f : 1.f;
                 const float hitChance = std::clamp((.30f + .38f * training + .12f * awareness) *
-                                                   distanceFactor, .12f, .78f);
+                                                   distanceFactor * closeQuartersMul, .12f, .78f);
                 if (w.rnd01() < hitChance) {
                     z.hp -= firearmDamage;
                     w.combat.survivorFirearmDamage += firearmDamage;
@@ -483,6 +486,9 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
             case WeaponKind::Knife: meleeHitMul = 1.5f; meleeDamage = .22f + .10f * securitySkill; break;
             case WeaponKind::Bat:   meleeHitMul = 1.3f; meleeDamage = .38f + .10f * securitySkill; break;
             case WeaponKind::Axe:   meleeHitMul = 1.2f; meleeDamage = .60f + .12f * securitySkill; break;
+            // An empty or jammed gun is still a club: better than fists, far worse than a real melee weapon.
+            case WeaponKind::Handgun: meleeDamage = .08f + .04f * securitySkill; break;
+            case WeaponKind::Shotgun: case WeaponKind::Rifle: meleeDamage = .12f + .05f * securitySkill; break;
             default: break;
             }
             const float hitChancePerSecond = std::min(.90f, (0.06f + 0.12f * s.t.aggression +
@@ -883,7 +889,7 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
         return ActionOutcome::NoTarget; }
     case Action::Commute: {
         const unsigned hour = w.hourOfDay();
-        const bool onShift = !s.crisisEvacuating &&
+        const bool onShift = !s.crisisEvacuating && !s.shelteringFromWork(w.simSeconds) &&
             (s.lifeStatus == LifeStatus::Employed || s.lifeStatus == LifeStatus::Student) && s.workSite >= 0 &&
             (s.nightShift ? (hour >= s.shiftStartHour || hour < s.shiftEndHour)
                           : (hour >= s.shiftStartHour && hour < s.shiftEndHour));

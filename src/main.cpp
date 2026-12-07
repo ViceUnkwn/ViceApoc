@@ -1577,7 +1577,7 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
     printFarmActionCounts("all:", farmWorkerActions);
     printFarmActionCounts("on-shift actions:", farmWorkersOnShiftActions);
     std::uint64_t armedSurvivors = 0, meleeArmed = 0, carriedRounds = 0;
-    std::uint64_t siteWeapons = 0, siteRounds = 0, siteMedical = 0, siteTools = 0, siteMaterials = 0;
+    std::uint64_t siteMelee = 0, siteWeapons = 0, siteRounds = 0, siteMedical = 0, siteTools = 0, siteMaterials = 0;
     for (const Survivor& s : w.sv) {
         if (s.alive && s.weapon != WeaponKind::None) ++armedSurvivors;
         if (s.alive && isMelee(s.weapon)) ++meleeArmed;
@@ -1585,17 +1585,19 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
     }
     for (const Loot& site : w.loot) {
         siteWeapons += static_cast<std::uint64_t>(std::max(0, site.weaponStock));
+        siteMelee += static_cast<std::uint64_t>(std::max(0, site.meleeStock));
         siteRounds += static_cast<std::uint64_t>(std::max(0, site.ammunitionStock));
         siteMedical += static_cast<std::uint64_t>(std::max(0, site.medicalStock));
         siteTools += static_cast<std::uint64_t>(std::max(0, site.toolStock));
         siteMaterials += static_cast<std::uint64_t>(std::max(0, site.buildingMaterialStock));
     }
-    std::printf("SUPPLIES  armed survivors %llu (melee %llu) | rounds carried/site %llu/%llu | weapons at sites %llu | medical/tools/materials at sites %llu/%llu/%llu\n",
+    std::printf("SUPPLIES  armed survivors %llu (melee %llu) | rounds carried/site %llu/%llu | weapons/melee at sites %llu/%llu | medical/tools/materials at sites %llu/%llu/%llu\n",
                 static_cast<unsigned long long>(armedSurvivors),
                 static_cast<unsigned long long>(meleeArmed),
                 static_cast<unsigned long long>(carriedRounds),
                 static_cast<unsigned long long>(siteRounds),
                 static_cast<unsigned long long>(siteWeapons),
+                static_cast<unsigned long long>(siteMelee),
                 static_cast<unsigned long long>(siteMedical),
                 static_cast<unsigned long long>(siteTools),
                 static_cast<unsigned long long>(siteMaterials));

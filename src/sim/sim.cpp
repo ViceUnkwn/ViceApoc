@@ -836,7 +836,7 @@ void step(World& w, std::uint64_t stopAt) {
             const bool awayFromHome = s.homeSite >= 0 &&
                 s.homeSite < static_cast<int>(w.loot.size()) &&
                 dist2(s.pos, w.loot[s.homeSite].pos) > 100.f;
-            if (!s.crisisEvacuating && currentlyOnShift && awayFromHome &&
+            if (!s.crisisEvacuating && !s.shelteringFromWork(now) && currentlyOnShift && awayFromHome &&
                 d.percept.outbreakAwareness >= .48f && evacuationDrive >= .68f) {
                 s.crisisEvacuating = true;
                 s.crisisEvacuationStartSeconds = now;
@@ -853,6 +853,7 @@ void step(World& w, std::uint64_t stopAt) {
                 // job lockout. Once home and locally safe, the person may
                 // reassess later shifts using their traits, awareness, and needs.
                 s.crisisEvacuating = false;
+                s.crisisShelterUntilSeconds = now + 24 * SECONDS_PER_HOUR;
                 ++w.crisisEvacuationsCompleted;
                 w.recordEvent(World::EventKind::CrisisEvacuationCompleted,
                               s.entity, w.loot[s.homeSite].entity, s.pos,
@@ -862,6 +863,7 @@ void step(World& w, std::uint64_t stopAt) {
                 // Never lock someone out of their job forever if they were
                 // diverted or home is unreachable; they may re-trigger later.
                 s.crisisEvacuating = false;
+                s.crisisShelterUntilSeconds = now + 24 * SECONDS_PER_HOUR;
                 ++w.crisisEvacuationsAbandoned;
             }
             updateCrisisState(w, s);

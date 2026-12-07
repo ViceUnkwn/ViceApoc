@@ -13,3 +13,4 @@ build/
 .timeline.jsonl
 __pycache__/
 *.py[cod]
+run*.log

@@ -363,9 +363,32 @@ static void emitZombieGroan(World& w, Zombie& z) {
 }
 
 // ---------------- SURVIVOR ACTIONS ----------------
+// Anyone heading out on an errand from their own home packs water and a meal,
+// the same way workers do before a shift. Without this, residents who are not
+// on a shift leave with nothing in hand and can die of thirst away from home
+// while their own tap and pantry are stocked.
+static void packHomeSuppliesForTrip(World& w, Survivor& s) {
+    if (s.inpatient || s.homeSite < 0 || s.homeSite >= static_cast<int>(w.loot.size())) return;
+    Loot& home = w.loot[s.homeSite];
+    if (dist2(s.pos, home.pos) > 3600.f) return;
+    if (s.food == 0 && home.stock > 0) {
+        --home.stock;
+        ++s.food;
+    }
+    const int packed = std::min({3 - s.water, home.waterStock, 3});
+    if (packed > 0) {
+        home.waterStock -= packed;
+        s.water += packed;
+        w.waterCollected += static_cast<std::uint64_t>(packed);
+        w.recordEvent(World::EventKind::WaterCollected, s.entity, home.entity, s.pos,
+                      static_cast<float>(packed));
+    }
+}
+
 ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
     Survivor& s = w.sv[i];
     const float dt = std::max(1.f, elapsedSeconds);
+    if (s.cur == Action::Scavenge || s.cur == Action::Explore) packHomeSuppliesForTrip(w, s);
     switch (s.cur) {
     case Action::Flee:
         if (p.hasThreatPos) {
@@ -585,6 +608,22 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
         if (s.householdId >= 0 && s.householdId < static_cast<int>(w.households.size()))
             householdSize = std::max(1, static_cast<int>(w.households[s.householdId].members.size()));
         const int restockThreshold = std::max(6, householdSize * 3);
+        // Critical dehydration: go home to the tap. Arriving inside the 60 m
+        // access radius lets the Drink action fire.
+        if (s.homeSite >= 0 && s.homeSite < static_cast<int>(w.loot.size()) &&
+            !householdWaterAccessible && p.waterIdx == s.homeSite &&
+            w.loot[s.homeSite].waterStock > 0 && s.water < 1 && s.hydrationReserveDays < 2.f) {
+            const Loot& home = w.loot[s.homeSite];
+            // Within about 1.5 km, a person dying of thirst cuts across country
+            // rather than following a road network that may detour for km.
+            const bool crossCountry = s.buildingSite < 0 && dist2(s.pos, home.pos) < 1500.f * 1500.f;
+            if (!crossCountry &&
+                routeBuilding(w, s.pos, s.buildingSite, s.floor, s.homeSite, 0,
+                              s.speed(), dt, &s.roadSegmentHint, true))
+                return ActionOutcome::Progress;
+            moveToward(s.pos, home.pos, s.speed() * dt);
+            return ActionOutcome::Progress;
+        }
         const bool foodTrip = !householdFoodAccessible &&
             ((s.foodTargetSite >= 0 && p.foodIdx == s.foodTargetSite) ||
             (s.food == 0 && (s.n.hunger >= .60f ||

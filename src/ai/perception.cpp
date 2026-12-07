@@ -387,6 +387,15 @@ Percept perceive(World& w, int i) {
     }
     if (p.lootIdx >= 0) p.lootNearby = clamp01(1.f - std::sqrt(bestSite) / 1500.f);
     if (p.foodIdx >= 0) p.foodNearby = clamp01(1.f - std::sqrt(bestFoodSite) / 1500.f);
+    // Critical dehydration with nothing carried: walk home to a stocked tap
+    // instead of chasing a distant or dry site. Deliberately narrow so routine
+    // errands and commutes are untouched.
+    if (s.water < 1 && s.hydrationReserveDays < 2.f && s.homeSite >= 0 &&
+        s.homeSite < static_cast<int>(w.loot.size()) && w.loot[s.homeSite].waterStock > 0 &&
+        dist2(s.pos, w.loot[s.homeSite].pos) >= 3600.f) {
+        p.waterIdx = s.homeSite;
+        bestWaterSite = dist2(s.pos, w.loot[s.homeSite].pos);
+    }
     if (p.waterIdx >= 0) p.waterNearby = clamp01(1.f - std::sqrt(bestWaterSite) / 1500.f);
     return p;
 }

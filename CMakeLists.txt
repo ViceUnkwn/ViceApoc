@@ -14,6 +14,7 @@ add_library(zsim STATIC
   src/sim/actions.cpp
   src/sim/county.cpp
   src/sim/sim.cpp
+  src/sim/supply.cpp
 )
 target_include_directories(zsim PUBLIC src)
 find_package(OpenMP)

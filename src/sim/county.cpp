@@ -1,4 +1,5 @@
 #include "sim/sim.h"
+#include "sim/supply.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -514,7 +515,11 @@ void assignBackgroundOccupation(World& w, Survivor& s) {
 }
 
 World makeCountyWorld(unsigned seed, int population, GroundZeroOrigin origin, int indexCases,
-                      bool outbreakEnabled) {
+                      bool outbreakEnabled, std::uint64_t outbreakDelaySeconds, bool supplyEnabled) {
+    // With a delay the county is generated with no infection at all and the
+    // index cases are seeded later by seedDelayedOutbreak().
+    const bool delayOutbreak = outbreakEnabled && outbreakDelaySeconds > 0;
+    if (delayOutbreak) outbreakEnabled = false;
     World w;
     w.seed = seed;
     w.rng.seed(seed);
@@ -1583,7 +1588,67 @@ World makeCountyWorld(unsigned seed, int population, GroundZeroOrigin origin, in
         if (person.buildingSite >= 0 && person.buildingSite < static_cast<int>(w.loot.size()))
             person.roadSegmentHint = w.loot[person.buildingSite].roadAccessSegmentId;
     buildRoadRoutes(w);
+    if (delayOutbreak) {
+        w.outbreakPending = true;
+        w.outbreakStartSeconds = w.simSeconds + outbreakDelaySeconds;
+        w.pendingOrigin = origin;
+        w.pendingIndexCases = origin == GroundZeroOrigin::Hospital
+            ? (indexCases > 0 ? std::clamp(indexCases, 1, 8) : 1 + static_cast<int>(seed % 8))
+            : 1;
+    }
+    if (supplyEnabled) initSupplyChain(w);
     return w;
+}
+
+void seedDelayedOutbreak(World& w) {
+    if (!w.outbreakPending) return;
+    w.outbreakPending = false;
+    const bool hospitalOrigin = w.pendingOrigin == GroundZeroOrigin::Hospital;
+    std::vector<std::pair<float, int>> candidates;
+    auto collect = [&](auto&& eligible) {
+        candidates.clear();
+        for (int i = 0; i < static_cast<int>(w.sv.size()); ++i) {
+            const Survivor& s = w.sv[i];
+            if (!s.alive || s.infection != Survivor::InfectionState::None || !eligible(s)) continue;
+            candidates.emplace_back(w.randomFor(s.entity.value, 0, 0x44454c4159454442ULL), i);
+        }
+    };
+    if (hospitalOrigin) collect([](const Survivor& s) { return s.inpatient; });
+    if (candidates.empty())
+        collect([&](const Survivor& s) {
+            return !s.inpatient && s.age >= 18 &&
+                   (w.pendingOrigin != GroundZeroOrigin::Workplace || s.workSite >= 0);
+        });
+    std::sort(candidates.begin(), candidates.end(), [](const auto& a, const auto& b) {
+        return a.first == b.first ? a.second < b.second : a.first < b.first;
+    });
+    int seeded = 0;
+    for (const auto& c : candidates) {
+        if (seeded >= w.pendingIndexCases) break;
+        Survivor& s = w.sv[c.second];
+        s.indexCase = true;
+        s.infection = Survivor::InfectionState::Incubating;
+        s.biteSeverity = w.rnd(.55f, .95f);
+        s.outbreakAwareness = .30f;
+        recordOutbreakEvidence(w, s, crisisEvidenceBit(CrisisEvidence::Bitten), s.entity);
+        s.crisisState = crisisStateFor(s.outbreakAwareness);
+        s.infectionOriginPos = s.pos;
+        s.infectionSecondsRemaining = static_cast<std::uint64_t>(
+            incubationHoursFromRoll(w.rnd01()) * SECONDS_PER_HOUR);
+        s.infectionLastUpdateSeconds = w.simSeconds;
+        s.infectionSymptomThresholdSeconds = s.infectionSecondsRemaining * 3 / 10;
+        s.lastBiteSeconds = w.simSeconds;
+        s.hidingWound = w.rnd01() < .7f;
+        if (seeded == 0) w.patientZero = c.second;
+        ++seeded;
+        ++w.infections;
+        w.recordEvent(World::EventKind::IndexCaseSeeded, {}, s.entity, s.pos, s.biteSeverity);
+        ++w.crisisStateTransitions;
+        w.recordEvent(World::EventKind::CrisisStateChanged, s.entity, {}, s.pos,
+                      static_cast<float>(static_cast<std::uint8_t>(s.crisisState)));
+        w.scheduleSurvivor(static_cast<std::uint32_t>(c.second), w.simSeconds, WakeReason::Threat);
+    }
+    w.initialInfectionCount = seeded;
 }
 
 void writeMapSvg(const World& w, const char* path, bool showPopulation) {

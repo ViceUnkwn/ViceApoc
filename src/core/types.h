@@ -750,6 +750,9 @@ struct Loot {
     int waterStock = 0; // potable water in one-liter units
     int waterCapacity = 0;
     int dailyWaterReplenishment = 0; // potable spring/well recharge in liters per day
+    bool onMunicipalWater = false;   // household draws from the municipal reservoir (else private well)
+    int supplyTargetStock = 0;       // normal-operations food stock this outlet is restocked toward
+    std::array<int, 3> nearestOutlets{-1, -1, -1}; // closest grocery-type outlets for routine shopping
     int weaponStock = 0, ammunitionStock = 0, buildingMaterialStock = 0;
     int seedStock = 0, feedStock = 0;
     float seedUseRemainder = 0.f, feedUseRemainder = 0.f;
@@ -976,6 +979,38 @@ private:
     template<class T> struct alive_member<T, std::void_t<decltype(std::declval<T>().alive)>> : std::true_type {};
 };
 
+
+// Normal-life supply chain. Water and food move through the county as flows
+// (utility treatment and distribution, farm shipments, imports, warehouse to
+// store deliveries, household shopping) whose capacity depends on how many
+// workers in the relevant occupations are still attending work. Nothing here
+// creates stock except treatment/wells (water) and farms/imports (food), and
+// both are added to the same production counters the resource ledgers use.
+struct SupplyChain {
+    bool enabled = false;
+    std::uint64_t nextTickSeconds = 0;
+    std::uint64_t lastTickSeconds = 0;
+    int waterWorksSite = -1;
+    int reservoirCapacity = 0;
+    std::vector<int> outletSites, warehouseSites, farmSites, municipalHomes, wellHomes;
+    std::array<int, N_OCCUPATIONS> baselineStaff{};
+    std::array<int, N_OCCUPATIONS> attendingStaff{};
+    std::vector<int> attendingAtSite;
+    std::vector<int> baselineAtSite;
+    float utilityStaffing = 1.f;   // attending / baseline Utilities workers
+    float transportStaffing = 1.f; // Transportation workers (trucking, warehouses)
+    float retailStaffing = 1.f;
+    float gridPower = 1.f;         // 0..1; decays when operators are missing
+    float importMealsPerPersonDay = 2.0f;
+    float waterBufferDays = 2.f;   // tap buffer kept in each connected home
+    float shoppingTripChancePerTick = .30f;
+    int shoppingTargetDays = 7, shoppingTriggerDays = 3;
+    std::uint64_t tapWaterDelivered = 0, wellWaterDrawn = 0, waterTreated = 0;
+    std::uint64_t foodImported = 0, foodFarmShipped = 0, foodStoreDelivered = 0;
+    std::uint64_t foodShopped = 0, shoppingTrips = 0;
+    std::uint64_t shoppingBlockedNoShopper = 0, shoppingBlockedNoStock = 0;
+    std::uint64_t ticks = 0;
+};
 struct World {
     std::vector<Survivor> sv;
     std::vector<Zombie> zb;
@@ -996,6 +1031,12 @@ struct World {
     std::mt19937 rng;
     std::uint64_t seed = 1337;
     std::uint64_t simSeconds = 0; // elapsed simulated seconds; step() advances to the next event
+    SupplyChain supply;
+    // A delayed outbreak lets the county run normally before index cases are seeded.
+    bool outbreakPending = false;
+    std::uint64_t outbreakStartSeconds = UINT64_MAX;
+    GroundZeroOrigin pendingOrigin = GroundZeroOrigin::Hospital;
+    int pendingIndexCases = 0;
     std::uint64_t backgroundIntervalSeconds = SECONDS_PER_HOUR;
     bool schedulerInitialized = false;
     std::priority_queue<AgentEvent, std::vector<AgentEvent>, LaterAgentEvent> survivorEvents, zombieEvents;

@@ -70,8 +70,10 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     const float hydrationReserveUrgency = clamp01(
         (WATER_RESERVE_MAX_DAYS - s.hydrationReserveDays) / 2.f);
     const bool zombieAtImmediateReach = p.zIdx >= 0 && p.zombieDistance < 12.f;
+    // Near-fatal dehydration outranks every errand (farm input trips score up
+    // to 0.96), so nobody dies of thirst with water in hand.
     const float emergencyDrinkScore = hasWaterNow && !zombieAtImmediateReach
-        ? hydrationReserveUrgency * 0.90f : 0.f;
+        ? hydrationReserveUrgency * 0.90f + (s.hydrationReserveDays < 2.f ? .15f : 0.f) : 0.f;
     sc[(int)Action::Drink] = std::max(
         combine({thirstUrgency, hasWaterNow ? 1.f : 0.f, calm}), emergencyDrinkScore);
     sc[(int)Action::Rest] = combine({curvePow(n.fatigue, 2.f), calm, 1.f - 0.5f * n.hunger});

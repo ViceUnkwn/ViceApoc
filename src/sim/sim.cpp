@@ -1,4 +1,5 @@
 #include "sim/sim.h"
+#include "sim/supply.h"
 #include "ai/brain.h"
 #include "ai/perception.h"
 #include "sim/actions.h"
@@ -466,6 +467,10 @@ void step(World& w, std::uint64_t stopAt) {
         if (t.timer >= 0) nextTime = std::min(nextTime, now + static_cast<std::uint64_t>(t.timer));
     if (w.nextNoisePruneSeconds > now)
         nextTime = std::min(nextTime, w.nextNoisePruneSeconds);
+    if (w.outbreakPending && w.outbreakStartSeconds > now)
+        nextTime = std::min(nextTime, w.outbreakStartSeconds);
+    if (w.supply.enabled && w.supply.nextTickSeconds > now)
+        nextTime = std::min(nextTime, w.supply.nextTickSeconds);
     const std::uint64_t nextMidnight = (now / SECONDS_PER_DAY + 1) * SECONDS_PER_DAY;
     nextTime = std::min(nextTime, nextMidnight);
     if (nextTime == UINT64_MAX) return;
@@ -473,6 +478,8 @@ void step(World& w, std::uint64_t stopAt) {
     now = nextTime;
     w.simSeconds = now;
     const auto maintenanceStart = std::chrono::steady_clock::now();
+    if (w.outbreakPending && now >= w.outbreakStartSeconds) seedDelayedOutbreak(w);
+    if (w.supply.enabled) tickSupplyChain(w, now);
 
     // Recharge natural springs/community wells once at the county's daily
     // boundary. The finite local buffer caps stored water; only actual liters

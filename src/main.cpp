@@ -1038,6 +1038,34 @@ static void printActionMetrics(const World& w) {
                 static_cast<unsigned long long>(w.noiseGridBuilds));
 }
 
+// Scenario options set from the command line and applied when the county is built.
+static std::uint64_t g_outbreakDelaySeconds = 0;
+static bool g_supplyEnabled = true;
+
+static void printSupplyStatus(const World& w) {
+    const SupplyChain& sc = w.supply;
+    if (!sc.enabled) return;
+    const Loot* works = sc.waterWorksSite >= 0 ? &w.loot[sc.waterWorksSite] : nullptr;
+    std::printf("SUPPLY    staffing utilities %.0f%% transport %.0f%% retail %.0f%% | grid power %.0f%% | reservoir %d/%d L\n",
+                100.f * sc.utilityStaffing, 100.f * sc.transportStaffing, 100.f * sc.retailStaffing,
+                100.f * sc.gridPower, works ? works->waterStock : 0, sc.reservoirCapacity);
+    std::printf("          water: treated %llu L | tap delivered %llu L | private wells drew %llu L\n",
+                static_cast<unsigned long long>(sc.waterTreated),
+                static_cast<unsigned long long>(sc.tapWaterDelivered),
+                static_cast<unsigned long long>(sc.wellWaterDrawn));
+    std::printf("          food: imported %llu | farm shipments %llu | store deliveries %llu | household shopping %llu meals in %llu trips (blocked: no shopper %llu, no stock/closed %llu)\n",
+                static_cast<unsigned long long>(sc.foodImported),
+                static_cast<unsigned long long>(sc.foodFarmShipped),
+                static_cast<unsigned long long>(sc.foodStoreDelivered),
+                static_cast<unsigned long long>(sc.foodShopped),
+                static_cast<unsigned long long>(sc.shoppingTrips),
+                static_cast<unsigned long long>(sc.shoppingBlockedNoShopper),
+                static_cast<unsigned long long>(sc.shoppingBlockedNoStock));
+    if (w.outbreakPending)
+        std::printf("          outbreak pending: index cases seed at day %llu\n",
+                    static_cast<unsigned long long>(w.outbreakStartSeconds / SECONDS_PER_DAY + 1));
+}
+
 static void printSnapshot(const World& w, const Result& r, std::uint64_t initialFood,
                           std::uint64_t initialWater,
                           std::uint64_t initialSeeds, std::uint64_t initialFeed,
@@ -1339,6 +1367,7 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(r.waterAtWells),
                 static_cast<unsigned long long>(r.waterAtUtilities),
                 static_cast<unsigned long long>(r.waterAtOtherSites));
+    printSupplyStatus(w);
     if (final) {
         struct WaterAccess {
             std::uint64_t people = 0, carrying = 0, homeStock = 0, currentBuilding = 0;
@@ -1604,7 +1633,8 @@ static Result run(unsigned seed, bool verbose, std::uint64_t durationSeconds,
                   const char* snapshotPath = nullptr,
                   const char* timelinePath = nullptr,
                   std::uint64_t requestedTimelineInterval = 0) {
-    World w = county ? makeCountyWorld(seed, survivorCount, origin, indexCases, outbreakEnabled)
+    World w = county ? makeCountyWorld(seed, survivorCount, origin, indexCases, outbreakEnabled,
+                                     g_outbreakDelaySeconds, g_supplyEnabled)
                      : makeWorld(seed, survivorCount, zombieCount, lootSpots);
     w.backgroundIntervalSeconds = std::clamp<std::uint64_t>(
         backgroundIntervalSeconds, 60, 6 * SECONDS_PER_HOUR);
@@ -1926,7 +1956,7 @@ int main(int argc, char** argv) {
     std::string timelinePath;
     std::uint64_t timelineIntervalSeconds = 0;
     auto usage = [&]() {
-        std::fprintf(stderr, "Usage: zombie_sim [--population N] [--threads N] [--background-interval SECONDS] [--days N | --hours N | --seconds N] [--origin hospital|home|workplace|street] [--no-outbreak | --index-cases 1..8 (default: seed-selected 1..8)] [--zombies N] [--map FILE.svg] [--map-only --map-data FILE.jsonl] [--snapshot FILE.jsonl] [--events FILE.jsonl] [--timeline FILE.jsonl] [--timeline-interval SECONDS] [--legacy --survivors N --loot N] [seed] [runs]\n");
+        std::fprintf(stderr, "Usage: zombie_sim [--population N] [--threads N] [--background-interval SECONDS] [--days N | --hours N | --seconds N] [--origin hospital|home|workplace|street] [--no-outbreak | --index-cases 1..8 (default: seed-selected 1..8)] [--outbreak-day N (run normal life for N days first)] [--no-supply (old finite-stock model)] [--zombies N] [--map FILE.svg] [--map-only --map-data FILE.jsonl] [--snapshot FILE.jsonl] [--events FILE.jsonl] [--timeline FILE.jsonl] [--timeline-interval SECONDS] [--legacy --survivors N --loot N] [seed] [runs]\n");
     };
     for (int i = 1; i < argc; i++) {
         const std::string arg(argv[i]);
@@ -1955,6 +1985,10 @@ int main(int argc, char** argv) {
             indexCases = std::atoi(argv[++i]);
         } else if (arg == "--no-outbreak") {
             outbreakEnabled = false;
+        } else if (arg == "--outbreak-day" && i + 1 < argc) {
+            g_outbreakDelaySeconds = std::strtoull(argv[++i], nullptr, 10) * SECONDS_PER_DAY;
+        } else if (arg == "--no-supply") {
+            g_supplyEnabled = false;
         } else if (arg == "--map-only") {
             mapOnly = true;
         } else if (arg == "--loot" && i + 1 < argc) {

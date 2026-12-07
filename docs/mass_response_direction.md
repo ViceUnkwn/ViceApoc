@@ -4,7 +4,9 @@ Shelter-seeking flee, barricades and the road-router fix (`docs/shelter.md`) are
 the baseline. This document says where that grows: how a county of ordinary
 people finds out, decides, shops, travels, loots, regroups and comes home, and
 how we build it without a rewrite. It extends the behavior contract and build
-order in `docs/hybrid_engine_direction.md`; it does not replace them.
+order in `docs/hybrid_engine_direction.md`; it does not replace them. How the
+AI should decide all of this, and how we check that it does so realistically,
+is in `docs/decision_architecture.md`.
 
 ## Realism rules
 
@@ -107,7 +109,10 @@ File references are approximate line numbers and will drift.
 - **Household decisions and reunification.**
 - **Infected relatives:** no confinement, isolation, mercy or abandonment logic.
 - **Bodies:** no burial or corpse handling beyond reanimation.
-- **Sleep and night:** `Rest` only lowers fatigue; no darkness or sleep model.
+- **Sleep and night:** `Rest` only lowers fatigue. A daylight clock exists
+  (`World::daylight()` and `daylightAt` in `types.h`) and is printed in reports,
+  but `Survivor::sight()` and the brain ignore it, so there is no sleep or
+  darkness behavior.
 - **Community life:** churches are only a shelter score. No gatherings, vigils
   or organized help.
 
@@ -294,21 +299,24 @@ changed by accident.
 ## Build order
 
 0. Behavior-neutral architecture patch (architecture steps 1 to 3).
-1. Fix barricade reopen and hold-time behavior, the known source of the worst
-   seeds.
-2. Dependents and vulnerable people, then the household decision.
-3. School pickup and family reunification.
-4. Infected relatives and care.
-5. Information and alerts together with institutions as actors, including
-   hospital occupancy.
-6. Panic buying at household level on the supply tick.
-7. Vehicles, fuel and road occupancy; then individual shopping trips.
-8. Looting, defense and trust consequences.
-9. Daily life (sleep, bodies, community), grab-and-go packing (needs the
-   `Inventory` sub-struct), groups and pets.
+1. Decision trace, override counters and the scenario flag, with no behavior
+   change (see `docs/decision_architecture.md`).
+2. Fix barricade reopen and hold-time behavior, the known source of the worst
+   seeds, with a scenario that checks it.
+3. Plan layer (shelter and evacuation first) and hysteresis for crisis state.
+4. Dependents and vulnerable people, then the household planner and
+   reunification (school pickup, family regrouping).
+5. Infected relatives and care.
+6. Information and alerts together with institutions as actors, including
+   hospital occupancy, using the belief pipeline and milling delay.
+7. Panic buying at household level on the supply tick.
+8. Vehicles, fuel and road occupancy; then individual shopping trips.
+9. Looting, defense and trust consequences.
+10. Daily life (sleep, darkness, bodies, community), grab-and-go packing (needs
+    the `Inventory` sub-struct), groups and pets.
 
-Each step should land with its own report lines, events and a note here on what
-was assumed.
+Each step should land with its own report lines, events, scenarios and a note
+here on what was assumed.
 
 ## Open questions
 

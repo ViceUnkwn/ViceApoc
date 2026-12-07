@@ -38,6 +38,14 @@ assumption to calibrate, and each subsystem lists what to measure.
 6. **Individuals, not a global mode.** As in the existing behavior contract,
    the county changes because each person learns, decides and acts, with traits,
    relationships, skills and obligations shaping the response.
+7. **Nobody leaves the dependent behind by default.** Children, the elderly and
+   the injured move slower, cannot decide alone, and pull the adults around them
+   toward staying or fetching them. Family obligation, not an escape optimum,
+   decides who is waited for.
+8. **Love and risk collide.** When a relative is bitten, people hide it, care
+   for it, and delay or refuse to act on what they suspect. Spread inside
+   households is a main route, and the response should come from relationship
+   strength, knowledge and traits, not from a fixed rule.
 
 ## The timeline we are modeling
 
@@ -50,9 +58,64 @@ assumption to calibrate, and each subsystem lists what to measure.
 | Breakdown | Shelves empty, some break in, others defend what they have | Scavenging exists. No theft, defense of a stash or loss of trust in neighbors |
 | Regrouping | Return home, collect children and relatives at school, search for loved ones | `Survivor::evacuationSite` exists but nothing sets it. Students walk home alone |
 
+## Current status (cross-reference with the code)
+
+Checked by reading the code as of commit `89ab746` (later commits are docs only).
+File references are approximate line numbers and will drift.
+
+**Already in place**
+- **Information:** evidence, rumors and trust-weighted gossip in `share()`
+  (`sim.cpp`), with inference that bites spread (`perception.cpp`).
+- **Households:** composed families with roles and a sparse relationship graph.
+  About 2% are preppers with roughly 180 to 1,080 meals against 12 to 67 for the
+  rest (`county.cpp` ~740).
+- **Concealment and care:** `hidingWound` is set on about half of bites
+  (`actions.cpp` ~1358), cleared by treatment or symptoms, and respected by
+  perception (`perception.cpp` ~149). `HelpAlly` (`brain.cpp` ~190) uses medical
+  items and the Medical skill, can extend incubation, and weighs the risk of
+  helping someone bitten by caution, relationship and knowledge.
+- **Scarcity conflict:** `resolveFoodDispute` (`actions.cpp` ~355) lowers trust
+  and raises stress and resentment at low-stock sites.
+- **Arms:** occupation-based starting weapons (`county.cpp` ~1557 to 1594),
+  weapons and ammo scavenged from police and gun stores (`actions.cpp` ~850 to
+  880), melee durability, and fight credibility in the score.
+- **Supply and shelter:** the water and food chain with staffing-driven collapse
+  (`supply.cpp`), shelter-seeking flee, barricades and holding (`shelter.cpp`).
+- **Hospitals:** inpatients with beds and staff (`brain.cpp` ~383), trusted as a
+  refuge, but see below.
+
+**Partial**
+- **Evacuation:** only workers on shift, and only toward home.
+- **Shopping:** an abstract per-household roll every 6 hours, with no panic.
+- **Fuel:** gas stations hold stock (`Loot::fuelStock`) and `Survivor::fuelUnits`
+  exists, but nothing consumes fuel.
+- **Hospitals:** no occupancy limit or triage, and they cannot be barricaded.
+- **Groups:** `JoinGroup` is proximity and friend based. There are no leaders
+  even though a Leadership skill exists.
+- **Age:** it only gates shopping at 18 and over (`supply.cpp`), scales a few
+  skills, and assigns school or retirement. Children and the elderly move,
+  decide and flee exactly like adults, and nobody is a dependent. Household
+  generation already pairs children with an adult (a `guardian` choice in
+  `county.cpp` ~911), which can seed dependent links.
+
+**Missing**
+- **Institutions:** police, fire and government are only buildings, weapon
+  stocks and shelter scores. Searching for dispatch, officials, phones, radio,
+  curfew or military found nothing.
+- **Vehicles and traffic.**
+- **Looting, theft and defending a stash.**
+- **Household decisions and reunification.**
+- **Infected relatives:** no confinement, isolation, mercy or abandonment logic.
+- **Bodies:** no burial or corpse handling beyond reanimation.
+- **Sleep and night:** `Rest` only lowers fatigue; no darkness or sleep model.
+- **Community life:** churches are only a shelter score. No gatherings, vigils
+  or organized help.
+
 ## Subsystems
 
 Each subsystem lists its model, the existing hooks it uses, and what to measure.
+Subsystems 8 to 11 were added after cross-referencing the code; the numbering
+follows when they were added, and the build order below gives the sequence.
 
 ### 1. Information and alerts
 - **Model:** a county alert level driven by what has actually happened (first
@@ -133,6 +196,52 @@ Each subsystem lists its model, the existing hooks it uses, and what to measure.
   `beginSheltering`.
 - **Measure:** reopen rate per barricade; time-to-hold; deaths after breach.
 
+### 8. Dependents and vulnerable people
+- **Model:** age and health affect speed, stamina and decision-making. Young
+  children cannot choose a refuge or travel alone; a guardian link (seeded from
+  household generation) makes the adult weigh the child in every evacuation,
+  pickup and shelter choice. The elderly and injured move slower and may refuse
+  or be unable to travel. Carrying or waiting for a dependent costs speed and
+  risk, and leaving one behind has relationship and morale consequences.
+- **Hooks:** `Survivor::age`, `Survivor::speed()`, `Household`, the guardian
+  choice in `county.cpp`, `evacuationSite`, `Relationship*` flags.
+- **Measure:** share of children with a guardian nearby at first alert; deaths
+  by age band; households that split up.
+
+### 9. Infected relatives and care
+- **Model:** a bitten person may hide it (exists), and household members decide
+  what to do once they suspect or see it: keep caring, confine the person to a
+  room, leave, or in the worst case act against them. Choices come from
+  relationship strength, knowledge of how bites spread, caution, empathy and
+  medical skill. Caring keeps the bitten person among others, which is how
+  spread inside a home happens. Confinement and a sealed door interact with
+  barricades.
+- **Hooks:** `hidingWound`, `HelpAlly`, `Loot::barricade`, bonds and trust,
+  `OutbreakFact::BiteTransmission`.
+- **Measure:** household secondary infections; share of bitten people hidden,
+  confined or abandoned; time from bite to household response.
+
+### 10. Institutions as actors
+- **Model:** police, fire, hospital and government staff are actors, not just
+  buildings. They respond or fail as staffing falls, issue or withhold alerts,
+  run refuges, and are the first to lose people. Hospitals get an occupancy
+  limit and triage so they can fill and turn people away. Official orders can be
+  late, wrong or absent, and their credibility shapes milling and compliance.
+- **Hooks:** `SiteType::Police`, `Fire`, `Government`, `Hospital`,
+  `Loot::employees`, `tickSupplyChain` staffing counters, `shelterTrust()`.
+- **Measure:** time to first official alert; institution staffing by day;
+  hospital occupancy and turn-aways.
+
+### 11. Daily life under stress
+- **Model:** a sleep and night model (people avoid unsafe travel in the dark and
+  tire without rest), handling of the dead (burial or leaving bodies, which
+  matters for reanimation and for morale), and community life such as churches
+  and neighbor gatherings that organize help and pass information.
+- **Hooks:** `Needs::fatigue`, `Action::Rest`, `World::hourOfDay()`,
+  `SiteType::Church`, `Turning` (reanimation queue).
+- **Measure:** hours slept per person; unburied bodies near homes; help given
+  through community channels.
+
 ## Architecture (incremental, behavior-neutral first)
 
 This follows the existing ECS direction: keep `EntityRegistry` plus dense pools,
@@ -173,6 +282,8 @@ changed by accident.
   teleports; every vehicle has a valid owner and position; no negative stock.
 - **Behavior metrics:** the "Measure" lines above, logged per run, plus the
   distribution of first-protective-action times and the stay/go split.
+- **New subsystems:** deaths by age band, household secondary infections,
+  hospital occupancy, and time to first official alert are logged per run.
 - **Sanity targets (assumptions to tune, not facts):** most people act on a
   warning only after a delay; family reunification precedes departure for
   households with children; looting stays a small share of households; roads
@@ -185,12 +296,16 @@ changed by accident.
 0. Behavior-neutral architecture patch (architecture steps 1 to 3).
 1. Fix barricade reopen and hold-time behavior, the known source of the worst
    seeds.
-2. Information and alerts, then the household decision.
+2. Dependents and vulnerable people, then the household decision.
 3. School pickup and family reunification.
-4. Panic buying at household level on the supply tick.
-5. Vehicles, fuel and road occupancy; then individual shopping trips.
-6. Looting, defense and trust consequences.
-7. Grab-and-go packing (needs the `Inventory` sub-struct), groups and pets.
+4. Infected relatives and care.
+5. Information and alerts together with institutions as actors, including
+   hospital occupancy.
+6. Panic buying at household level on the supply tick.
+7. Vehicles, fuel and road occupancy; then individual shopping trips.
+8. Looting, defense and trust consequences.
+9. Daily life (sleep, bodies, community), grab-and-go packing (needs the
+   `Inventory` sub-struct), groups and pets.
 
 Each step should land with its own report lines, events and a note here on what
 was assumed.
@@ -203,6 +318,11 @@ was assumed.
   household own?
 - How much of panic buying should stay abstract once individual trips exist?
 - What fuel supply exists at gas stations, and does it run on grid power?
+- How should infected-relative handling be tuned so it follows relationships and
+  knowledge instead of a fixed rule, and how dark should the worst outcomes get?
+- Do children make any decisions of their own, and at what age?
+- How much of institutional behavior should be scripted versus emerge from
+  staffing and trust?
 
 ## References
 

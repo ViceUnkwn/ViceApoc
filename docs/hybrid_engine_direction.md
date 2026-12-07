@@ -201,7 +201,9 @@ relationship history, then add system-level iteration and deterministic job
 boundaries. Keep entity IDs and snapshot/event contracts stable so the future
 viewer can consume the same state. This is an incremental route toward
 data-oriented ECS behavior without making the renderer or a third-party game
-engine the simulation authority.
+engine the simulation authority. The specific incremental steps for the
+mass-response work (new entity kinds, a world-system list, a `Response`
+sub-struct) are listed in `docs/mass_response_direction.md`.
 
 ## Build the next layers in this order
 

@@ -26,7 +26,17 @@ if a.no_outbreak: cmd.append("--no-outbreak")
 if a.outbreak_day: cmd += ["--outbreak-day", str(a.outbreak_day)]
 if a.no_supply: cmd.append("--no-supply")
 cmd.append(str(a.seed))
-out = subprocess.run(cmd, capture_output=True, text=True).stdout
+# Stream the sim's output so progress is visible while it runs.
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, bufsize=1)
+lines = []
+for line in proc.stdout:
+    lines.append(line)
+    m = re.match(r"\[SIM DAY (\d+) .*total wall ([\d.]+)s", line)
+    if m:
+        print(f"\r  sim day {m.group(1)}/{a.days}  wall {float(m.group(2)):.0f}s   ", end="", file=sys.stderr, flush=True)
+proc.wait()
+print(file=sys.stderr)
+out = "".join(lines)
 
 rows, day, cur = [], None, {}
 for line in out.splitlines():

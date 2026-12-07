@@ -1,4 +1,5 @@
 #include "sim/actions.h"
+#include "sim/shelter.h"
 
 namespace {
 float planarDistanceSquared(Vec a, Vec b) {
@@ -124,6 +125,21 @@ bool moveToSiteByRoads(World& w, Vec& pos, int& roadHint, int targetSite, float 
         return true;
     }
 
+    // Someone already walking the short leg from the road to the door keeps
+    // going. Without this each call snaps them back to the road first, which
+    // is away from the door, so small movement steps (fleeing, a few seconds
+    // at a time) never arrive; only long commute steps masked it.
+    if (directOnSameSegment && sourceAccess > .5f) {
+        const float doorFromPos = std::sqrt(dist2XY(pos, targetDoor));
+        const float doorFromRoad = std::sqrt(dist2XY(targetProjection, targetDoor));
+        if (doorFromPos < doorFromRoad - .5f && sourceAccess <= doorFromRoad + 1.f) {
+            ++w.roadRouteCalls;
+            w.roadAccessDistanceM += std::min(distanceBudget, doorFromPos);
+            moveToward(pos, targetDoor, distanceBudget);
+            return true;
+        }
+    }
+
     ++w.roadRouteCalls;
     float remaining = distanceBudget;
     auto movePart = [&](Vec destination, double& distanceCounter) {
@@ -185,7 +201,8 @@ bool moveToSiteByRoads(World& w, Vec& pos, int& roadHint, int targetSite, float 
 // floor. Returns true while the agent is travelling through a building.
 bool routeBuilding(World& w, Vec& pos, int& buildingSite, std::uint8_t& floor,
                    int targetBuilding, std::uint8_t targetFloor, float speed, float dt,
-                   int* roadHint = nullptr, bool useRoads = false) {
+                   int* roadHint = nullptr, bool useRoads = false,
+                   const Zombie* breacher = nullptr) {
     const float moveSpeed = std::max(0.1f, speed);
     const float verticalSpeed = std::min(0.30f, moveSpeed);
 
@@ -194,7 +211,7 @@ bool routeBuilding(World& w, Vec& pos, int& buildingSite, std::uint8_t& floor,
         targetBuilding = -1;
 
     if (buildingSite >= 0 && buildingSite != targetBuilding) {
-        const Loot& current = w.loot[buildingSite];
+        Loot& current = w.loot[buildingSite];
         if (roadHint && current.roadAccessSegmentId >= 0)
             *roadHint = current.roadAccessSegmentId;
         const float floorZ = current.pos.z + static_cast<float>(floor) * FLOOR_HEIGHT_M;
@@ -221,13 +238,19 @@ bool routeBuilding(World& w, Vec& pos, int& buildingSite, std::uint8_t& floor,
             return true;
         }
         pos = door;
+        // Someone walking out has to open the door; a sealed entrance is
+        // only as good as the last time it was used.
+        if (!breacher && current.barricade > 0.f) {
+            current.barricade *= .6f;
+            ++w.shelter.barricadesOpenedByOccupants;
+        }
         buildingSite = -1;
         floor = 0;
         ++w.buildingExits;
     }
 
     if (targetBuilding >= 0 && buildingSite != targetBuilding) {
-        const Loot& target = w.loot[targetBuilding];
+        Loot& target = w.loot[targetBuilding];
         Vec door = target.entrancePos;
         door.z = target.pos.z;
         if (planarDistanceSquared(pos, door) > 2.25f) {
@@ -236,6 +259,27 @@ bool routeBuilding(World& w, Vec& pos, int& buildingSite, std::uint8_t& floor,
             else
                 moveToward(pos, door, moveSpeed * dt);
             return true;
+        }
+        if (breacher) {
+            // A sealed door stops the dead until they wear it down. Heavier
+            // and more frenzied zombies break it faster, and a crowd at the
+            // door multiplies the damage because every member calls this.
+            if (target.barricade > .02f) {
+                const float strength = breacher->type == ZType::Brute ? 3.f :
+                                       breacher->type == ZType::Runner ? 1.3f : 1.f;
+                target.barricade = std::max(0.f, target.barricade -
+                    dt * .0015f * strength * (1.f + .5f * breacher->frenzy));
+                w.shelter.zombieBreakSeconds += dt;
+                pos = door;
+                if (target.barricade > .02f) return true;
+                target.barricade = 0.f;
+                ++w.shelter.barricadeBreaches;
+                w.recordEvent(World::EventKind::BarricadeBreached, breacher->entity,
+                              target.entity, door);
+            }
+        } else if (target.barricade > 0.f) {
+            target.barricade *= .6f; // opening the door to let someone in
+            ++w.shelter.barricadesOpenedByOccupants;
         }
         pos = door;
         buildingSite = targetBuilding;
@@ -390,7 +434,64 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
     const float dt = std::max(1.f, elapsedSeconds);
     if (s.cur == Action::Scavenge || s.cur == Action::Explore) packHomeSuppliesForTrip(w, s);
     switch (s.cur) {
-    case Action::Flee:
+    case Action::Flee: {
+        const std::uint64_t now = w.simSeconds;
+        const int siteCount = static_cast<int>(w.loot.size());
+        // Keep the chosen refuge only while it is still reachable, still open
+        // to this person, and the dead are not already at its door.
+        if (s.shelterSite >= 0) {
+            bool keep = s.shelterSite < siteCount && survivorMayShelterAt(w, s, s.shelterSite);
+            if (keep && s.buildingSite != s.shelterSite) {
+                if (now >= s.shelterSeekUntilSeconds) { keep = false; ++w.shelter.abandoned; }
+                else if (p.hasThreatPos) {
+                    const Loot& refuge = w.loot[s.shelterSite];
+                    if (dist2XY(p.threatPos, refuge.entrancePos) < 20.f * 20.f) {
+                        keep = false; ++w.shelter.compromised;
+                    }
+                }
+            }
+            if (!keep) s.shelterSite = -1;
+        }
+        // Picking a destination is the point of fleeing: pick once and commit,
+        // and do not rescan every few seconds when nothing is in reach.
+        if (s.shelterSite < 0 && p.hasThreatPos && now >= s.shelterRetryAfterSeconds) {
+            const int site = chooseShelterSite(w, s, p);
+            if (site >= 0) {
+                s.shelterSite = site;
+                s.shelterSeekUntilSeconds = now + 15 * SECONDS_PER_MINUTE;
+                const Loot& refuge = w.loot[site];
+                ++w.shelter.sought;
+                ++w.shelter.soughtByType[static_cast<std::size_t>(refuge.type)];
+                w.recordEvent(World::EventKind::ShelterSought, s.entity, refuge.entity, s.pos,
+                              std::sqrt(dist2XY(s.pos, refuge.entrancePos)));
+            } else {
+                ++w.shelter.noDestination;
+                s.shelterRetryAfterSeconds = now + 30;
+            }
+        }
+        if (s.shelterSite >= 0) {
+            auto arrived = [&]() {
+                if (s.buildingSite != s.shelterSite) return false;
+                if (now >= s.shelterStayUntilSeconds) {
+                    const Loot& refuge = w.loot[s.shelterSite];
+                    ++w.shelter.reached;
+                    ++w.shelter.reachedByType[static_cast<std::size_t>(refuge.type)];
+                    w.recordEvent(World::EventKind::ShelterReached, s.entity, refuge.entity, s.pos);
+                }
+                beginSheltering(w, s, s.shelterSite);
+                return true;
+            };
+            if (arrived()) return ActionOutcome::Progress;
+            const bool moving = routeBuilding(w, s.pos, s.buildingSite, s.floor, s.shelterSite, 0,
+                                              s.speed() * 1.25f, dt, &s.roadSegmentHint, true);
+            if (s.buildingSite < 0 && s.inpatient) {
+                s.inpatient = false;
+                s.hospitalRoom = -1;
+            }
+            if (s.buildingSite < 0) emitSurvivorNoise(w, s, 0.45f);
+            if (arrived() || moving) return ActionOutcome::Progress;
+            s.shelterSite = -1; // could not path there; fall back to open-ground flight
+        }
         if (p.hasThreatPos) {
             if (s.buildingSite >= 0 && routeBuilding(w, s.pos, s.buildingSite, s.floor,
                                                      -1, 0, s.speed() * 1.25f, dt))
@@ -403,7 +504,7 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
             emitSurvivorNoise(w, s, 0.45f);
             return ActionOutcome::Progress;
         }
-        return ActionOutcome::NoTarget;
+        return ActionOutcome::NoTarget; }
     case Action::Fight:
         if (p.zIdx < 0 || p.zIdx >= static_cast<int>(w.zb.size())) {
             ++w.combat.survivorFightNoTarget;
@@ -525,7 +626,39 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
     case Action::Hide:
         if (p.threat <= 0.f) return ActionOutcome::NoTarget;
         s.n.stress = std::max(0.f, s.n.stress - 0.01f); // quiet and still
+        // Hiding indoors is sheltering: stay put instead of wandering out later.
+        if (s.buildingSite >= 0 && s.buildingSite < static_cast<int>(w.loot.size()) &&
+            isShelterSite(w.loot[s.buildingSite].type))
+            beginSheltering(w, s, s.buildingSite);
         return ActionOutcome::Progress;
+    case Action::Barricade: {
+        if (s.buildingSite < 0 || s.buildingSite >= static_cast<int>(w.loot.size()))
+            return ActionOutcome::NoTarget;
+        Loot& b = w.loot[s.buildingSite];
+        if (!canBarricade(b.type)) return ActionOutcome::NoTarget;
+        // Sealing a door with the dead already inside is pointless.
+        if (p.zIdx >= 0 && p.zIdx < static_cast<int>(w.zb.size()) && w.zb[p.zIdx].alive &&
+            w.zb[p.zIdx].buildingSite == s.buildingSite)
+            return ActionOutcome::NoEffect;
+        const float skill = s.skills[static_cast<int>(Skill::Construction)];
+        const float cap = barricadeCap(b, skill);
+        const float before = b.barricade;
+        // One capable person seals a door in about twenty minutes; several
+        // people working together add up because each calls this in turn.
+        // The first stretch (lock the door, shove furniture against it) goes
+        // quickly; reinforcing it takes longer.
+        const float rate = (.5f + .5f * skill + .25f * s.t.fitness) / 1200.f *
+                           (before < .30f ? 4.f : 1.f);
+        b.barricade = std::min(cap, before + rate * dt);
+        ++w.shelter.barricadeActions;
+        w.shelter.barricadeBuildSeconds += dt;
+        if (before < .5f && b.barricade >= .5f) {
+            ++w.shelter.barricadesRaised;
+            w.recordEvent(World::EventKind::BarricadeRaised, s.entity, b.entity, s.pos, b.barricade);
+        }
+        beginSheltering(w, s, s.buildingSite);
+        emitSurvivorNoise(w, s, 0.25f); // dragging furniture is not silent
+        return ActionOutcome::Progress; }
     case Action::Eat:
         if (w.simSeconds - s.lastMealSeconds < MIN_MEAL_INTERVAL_SECONDS)
             return ActionOutcome::NoEffect;
@@ -901,7 +1034,7 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
             (s.lifeStatus == LifeStatus::Employed || s.lifeStatus == LifeStatus::Student) && s.workSite >= 0 &&
             (s.nightShift ? (hour >= s.shiftStartHour || hour < s.shiftEndHour)
                           : (hour >= s.shiftStartHour && hour < s.shiftEndHour));
-        const int destination = s.crisisEvacuating ? s.homeSite : (onShift ? s.workSite : s.homeSite);
+        const int destination = s.crisisEvacuating ? evacuationSiteFor(w, s) : (onShift ? s.workSite : s.homeSite);
         if (destination >= 0 && destination < static_cast<int>(w.loot.size())) {
             if (onShift && s.food == 0 && s.homeSite >= 0 && s.homeSite < static_cast<int>(w.loot.size()) &&
                 dist2(s.pos, w.loot[s.homeSite].pos) <= 3600.f && w.loot[s.homeSite].stock > 0) {
@@ -1143,7 +1276,7 @@ ActionOutcome zact(World& w, int zi, const ZPercept& p, float elapsedSeconds) {
         if (p.preyIdx >= 0) {
             if ((p.preyNeedsStairs || p.preyNeedsEntrance) &&
                 routeBuilding(w, z.pos, z.buildingSite, z.floor, p.preyBuilding,
-                              p.preyFloor, spd, dt)) {
+                              p.preyFloor, spd, dt, nullptr, false, &z)) {
                 emitZombieGroan(w, z);
                 return ActionOutcome::Progress;
             }
@@ -1271,7 +1404,7 @@ ActionOutcome zact(World& w, int zi, const ZPercept& p, float elapsedSeconds) {
         if (p.noise > 0.f) {
             if (p.noiseNeedsDoor && routeBuilding(w, z.pos, z.buildingSite, z.floor,
                                                   p.noiseBuilding, p.noiseFloor,
-                                                  spd * 0.6f, dt))
+                                                  spd * 0.6f, dt, nullptr, false, &z))
                 return ActionOutcome::Progress;
             moveToward(z.pos, p.noisePos, spd * 0.6f * dt);
             return ActionOutcome::Progress;
@@ -1283,7 +1416,7 @@ ActionOutcome zact(World& w, int zi, const ZPercept& p, float elapsedSeconds) {
         // Zombies move with more purpose while hunting than while wandering.
         if (p.scentNeedsDoor &&
             routeBuilding(w, z.pos, z.buildingSite, z.floor, p.scentBuilding,
-                          p.scentFloor, spd, dt))
+                          p.scentFloor, spd, dt, nullptr, false, &z))
             return ActionOutcome::Progress;
         moveToward(z.pos, p.scentIdx >= 0 ? p.scentPos : z.target, spd * 1.15f * dt);
         if (dist2(z.pos, z.target) < 4.f && p.scentIdx < 0) {

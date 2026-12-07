@@ -1,4 +1,5 @@
 #include "sim/sim.h"
+#include "sim/shelter.h"
 #include "sim/supply.h"
 #include "ai/brain.h"
 #include "ai/perception.h"
@@ -118,6 +119,9 @@ std::uint64_t survivorCadence(const World& w, const Survivor& s, const Percept& 
         cadence = 5;
     else if (s.cur == Action::Fight)
         cadence = 10;
+    else if (s.cur == Action::Barricade && p.threat <= .05f)
+        // Sealing a door is steady work, not a panic loop.
+        cadence = 30;
     else if (p.threat > .05f || s.cur == Action::Flee)
         // Panic decisions need to remain responsive, but movement is already
         // integrated over the interval. Ten seconds avoids burning most of
@@ -624,6 +628,7 @@ void step(World& w, std::uint64_t stopAt) {
         switch (s.cur) {
         case Action::Rest: fatigueLoad = 0.f; break;
         case Action::Hide: fatigueLoad = 0.20f; break;
+        case Action::Barricade: fatigueLoad = 1.8f; break;
         case Action::Eat: fatigueLoad = 0.35f; break;
         case Action::Flee:
         case Action::Fight: fatigueLoad = 2.5f; break;
@@ -851,9 +856,10 @@ void step(World& w, std::uint64_t stopAt) {
                 w.recordEvent(World::EventKind::CrisisEvacuationStarted,
                               s.entity, home, s.pos, evacuationDrive);
             }
-            if (s.crisisEvacuating && s.homeSite >= 0 &&
-                s.homeSite < static_cast<int>(w.loot.size()) && d.percept.threat < .20f &&
-                dist2(s.pos, w.loot[s.homeSite].pos) <= 100.f) {
+            const int evacuationDestination = evacuationSiteFor(w, s);
+            if (s.crisisEvacuating && evacuationDestination >= 0 &&
+                evacuationDestination < static_cast<int>(w.loot.size()) && d.percept.threat < .20f &&
+                dist2(s.pos, w.loot[evacuationDestination].pos) <= 100.f) {
                 // Evacuation is a journey to temporary safety, not a permanent
                 // job lockout. Once home and locally safe, the person may
                 // reassess later shifts using their traits, awareness, and needs.
@@ -861,8 +867,11 @@ void step(World& w, std::uint64_t stopAt) {
                 s.crisisShelterUntilSeconds = now + 24 * SECONDS_PER_HOUR;
                 ++w.crisisEvacuationsCompleted;
                 w.recordEvent(World::EventKind::CrisisEvacuationCompleted,
-                              s.entity, w.loot[s.homeSite].entity, s.pos,
+                              s.entity, w.loot[evacuationDestination].entity, s.pos,
                               s.outbreakAwareness);
+                // Arriving is the start of waiting it out, not the end of the story.
+                beginSheltering(w, s, evacuationDestination);
+                s.evacuationSite = -1;
             }
             if (s.crisisEvacuating && now >= s.crisisEvacuationStartSeconds + 6 * SECONDS_PER_HOUR) {
                 // Never lock someone out of their job forever if they were

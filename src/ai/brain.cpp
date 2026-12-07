@@ -1,4 +1,5 @@
 #include "ai/brain.h"
+#include "sim/shelter.h"
 
 // ---------------- SURVIVOR BRAIN ----------------
 std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Percept& p) {
@@ -63,6 +64,9 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     default: break;
     }
     sc[(int)Action::Fight] *= weaponConfidence;
+    if (s.buildingSite >= 0 && s.buildingSite < static_cast<int>(w.loot.size()) && p.zIdx >= 0 &&
+        w.zb[p.zIdx].buildingSite != s.buildingSite)
+        sc[(int)Action::Fight] *= 1.f - .9f * w.loot[s.buildingSite].barricade;
     if (s.weapon == WeaponKind::None && sc[(int)Action::Fight] > 0.f) {
         // A confirmed threat makes an unarmed fistfight less attractive. A
         // rumor shifts the choice in proportion to how believable it seemed.
@@ -72,6 +76,33 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     }
     sc[(int)Action::Hide] = combine({curveSigmoid(p.threat, 0.25f, 8.f), t.caution,
                                      1.f - nerve * 0.5f, 1.f - p.allyNearby * 0.3f}) * 0.85f;
+
+    // ---- Shelter: walls and a sealed door change what the sensible reaction is.
+    // Someone indoors with the dead outside is better off staying put than
+    // walking out through the door, so cover discounts Flee and Fight and
+    // lifts Hide; sealing the door is its own action.
+    const bool inBuilding = s.buildingSite >= 0 && s.buildingSite < static_cast<int>(w.loot.size());
+    const Loot* here = inBuilding ? &w.loot[s.buildingSite] : nullptr;
+    const bool zombieInside = inBuilding && p.zIdx >= 0 && p.zIdx < static_cast<int>(w.zb.size()) &&
+                              w.zb[p.zIdx].buildingSite == s.buildingSite;
+    const float cover = (inBuilding && !zombieInside && !s.inpatient)
+        ? clamp01(.08f * shelterSturdiness(here->type) + .85f * here->barricade) : 0.f;
+    if (cover > 0.f) {
+        sc[(int)Action::Flee] *= 1.f - .85f * cover;
+        sc[(int)Action::Hide] = std::max(sc[(int)Action::Hide] * (1.f + .5f * cover),
+            curveSigmoid(p.threat, 0.25f, 8.f) * (.35f + .65f * cover) * .9f);
+    }
+    const float shelterKnowledge = clamp01((p.outbreakAwareness - .12f) / .55f);
+    if (inBuilding && !zombieInside && !s.inpatient && canBarricade(here->type)) {
+        const float cap = barricadeCap(*here, s.skills[static_cast<int>(Skill::Construction)]);
+        const float remaining = clamp01(1.f - here->barricade / std::max(.05f, cap));
+        // Immediate danger at the door, or (normalcy bias permitting) enough
+        // awareness to shelter in place at home or in the chosen refuge.
+        const float immediate = clamp01(p.threat * 1.6f) * (.55f + .45f * std::max(t.caution, .5f));
+        const bool atRefuge = s.buildingSite == s.homeSite || s.buildingSite == s.shelterSite;
+        const float inPlace = atRefuge ? shelterKnowledge * (.45f + .35f * t.caution) : 0.f;
+        sc[(int)Action::Barricade] = std::max(immediate, inPlace) * remaining;
+    }
     sc[(int)Action::Eat] = combine({curvePow(n.hunger, 2.f), hasFood, calm});
     const bool hasWaterNow = s.water > 0 || householdWater || buildingWater || workplaceWater;
     const float thirstUrgency = curvePow(n.thirst, 2.f);
@@ -250,7 +281,8 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
             0.45f + 0.25f * clamp01((static_cast<float>(restockThreshold) - homeStock) /
                                     static_cast<float>(restockThreshold)));
 
-    int scheduleTarget = (s.crisisEvacuating || !onShift) ? s.homeSite : s.workSite;
+    const int evacuationSite = evacuationSiteFor(w, s);
+    int scheduleTarget = s.crisisEvacuating ? evacuationSite : (!onShift ? s.homeSite : s.workSite);
     if (scheduleTarget >= 0 && scheduleTarget < static_cast<int>(w.loot.size()) &&
         dist2XY(s.pos, w.loot[scheduleTarget].pos) > 100.f)
         // Shift travel is a real schedule commitment. Routine scavenging used
@@ -263,9 +295,9 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
             (1.f - p.threat * 0.85f) * (0.80f + 0.20f * (1.f - n.fatigue));
     // onShift is false while evacuating, so without this the strong leave
     // score vanished the moment the flag flipped and commute fell to 0.42.
-    const bool evacuatingAway = s.crisisEvacuating && s.homeSite >= 0 &&
-        s.homeSite < static_cast<int>(w.loot.size()) &&
-        dist2XY(s.pos, w.loot[s.homeSite].pos) > 100.f;
+    const bool evacuatingAway = s.crisisEvacuating && evacuationSite >= 0 &&
+        evacuationSite < static_cast<int>(w.loot.size()) &&
+        dist2XY(s.pos, w.loot[evacuationSite].pos) > 100.f;
     if (evacuatingAway || (onShift && p.outbreakAwareness >= .48f)) {
         const float evacuationDrive = evacuationDriveFor(s, p.outbreakAwareness);
         const float leaveWorkScore = clamp01((evacuationDrive - .24f) / .55f) *
@@ -325,6 +357,27 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
             sc[(int)Action::Work] = std::max(sc[(int)Action::Work],
                                               scheduledWork * (1.f - .95f * p.threat));
         }
+    }
+
+    // Shelter commitment. On the way to a refuge the person keeps going even
+    // after the zombie drops out of sight; once inside they hold position
+    // (no commuting, exploring or errands) until the stay lapses or hunger and
+    // thirst force them out. Most people wait for information, not roam.
+    const bool seekingRefuge = s.shelterSite >= 0 && s.buildingSite != s.shelterSite &&
+                               w.simSeconds < s.shelterSeekUntilSeconds;
+    // With a zombie in view the ordinary scores decide (armed people still
+    // fight); the commitment only carries the trip once it is out of sight.
+    if (seekingRefuge && p.zIdx < 0)
+        sc[(int)Action::Flee] = std::max(sc[(int)Action::Flee], 1.7f);
+    const bool holdingRefuge = s.shelterSite >= 0 && s.buildingSite == s.shelterSite &&
+                               w.simSeconds < s.shelterStayUntilSeconds &&
+                               n.hunger < .85f && n.thirst < .85f && s.hydrationReserveDays > 1.f;
+    if (holdingRefuge) {
+        sc[(int)Action::Commute] = 0.f;
+        sc[(int)Action::Explore] = 0.f;
+        sc[(int)Action::Work] = 0.f;
+        sc[(int)Action::Scavenge] *= .25f;
+        sc[(int)Action::JoinGroup] *= .5f;
     }
 
     // Inpatients stay assigned to their bed while the hospital is calm, eat

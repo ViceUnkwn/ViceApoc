@@ -205,10 +205,10 @@ inline DayPhase dayPhaseAt(std::uint64_t secondsIntoDay) {
 inline constexpr const char* DAY_PHASE_NAME[] = {"Night", "Dawn", "Day", "Dusk"};
 
 // ======================= SURVIVORS =======================
-enum class Action { Flee, Fight, Hide, Eat, Rest, Scavenge, HelpAlly, JoinGroup, Explore, Commute, Work, ShareFood, Drink, COUNT };
+enum class Action { Flee, Fight, Hide, Eat, Rest, Scavenge, HelpAlly, JoinGroup, Explore, Commute, Work, ShareFood, Drink, Barricade, COUNT };
 constexpr int N_ACTIONS = (int)Action::COUNT;
 inline constexpr const char* ACTION_NAME[N_ACTIONS] = {
-    "Flee", "Fight", "Hide", "Eat", "Rest", "Scavenge", "HelpAlly", "JoinGroup", "Explore", "Commute", "Work", "ShareFood", "Drink"};
+    "Flee", "Fight", "Hide", "Eat", "Rest", "Scavenge", "HelpAlly", "JoinGroup", "Explore", "Commute", "Work", "ShareFood", "Drink", "Barricade"};
 
 enum class WeaponKind : std::uint8_t { None, Handgun, Shotgun, Rifle, Knife, Bat, Axe, COUNT };
 inline constexpr const char* WEAPON_KIND_NAME[static_cast<int>(WeaponKind::COUNT)] = {
@@ -273,6 +273,17 @@ struct CombatMetrics {
     std::uint64_t zombieBitesOnInfected = 0;
     std::uint64_t zombieLethalBites = 0;
     double zombieBiteDamage = 0.0;
+};
+
+// Shelter-seeking and barricade counters. They explain where fleeing people
+// actually went and whether doors held, which the action outcome alone cannot.
+struct ShelterMetrics {
+    std::uint64_t sought = 0, reached = 0, noDestination = 0, abandoned = 0, compromised = 0;
+    std::uint64_t shelterInPlaceStarts = 0;
+    std::array<std::uint64_t, N_SITE_TYPES> soughtByType{}, reachedByType{};
+    std::uint64_t barricadeActions = 0, barricadesRaised = 0, barricadeBreaches = 0;
+    std::uint64_t barricadesOpenedByOccupants = 0;
+    double barricadeBuildSeconds = 0.0, zombieBreakSeconds = 0.0;
 };
 
 // Snapshot retained for the action carried across the next event interval.
@@ -381,6 +392,15 @@ struct Survivor {
     // the job until this time, instead of walking out the door and re-evacuating.
     std::uint64_t crisisShelterUntilSeconds = 0;
     bool shelteringFromWork(std::uint64_t now) const { return now < crisisShelterUntilSeconds; }
+    // Where an evacuating worker is heading. -1 means home; family
+    // reunification (school pickup, relatives) sets this later.
+    int evacuationSite = -1;
+    // Refuge chosen by shelter-seeking flee. While now < shelterSeekUntil and
+    // the person is not inside yet they keep heading there; once inside they
+    // hold position until shelterStayUntil unless hunger or thirst forces them out.
+    int shelterSite = -1;
+    std::uint64_t shelterSeekUntilSeconds = 0, shelterStayUntilSeconds = 0;
+    std::uint64_t shelterRetryAfterSeconds = 0;
     float outbreakAwareness = 0.f;
     CrisisState crisisState = CrisisState::Routine;
     std::uint16_t outbreakEvidence = 0;
@@ -784,6 +804,9 @@ struct Loot {
     int lastFoodClaimant = -1;
     std::uint64_t lastFoodClaimSeconds = 0, lastConflictSeconds = 0;
     int householdId = -1, capacity = 1, employees = 0;
+    // 0 = doors open .. 1 = sealed. Raised by occupants (Action::Barricade) and
+    // worn down by zombies at the door; zombies cannot enter until it is gone.
+    float barricade = 0.f;
     std::uint8_t floorCount = 1;
     int bedCount = 0;
     int roadAccessSegmentId = -1;
@@ -1074,6 +1097,7 @@ struct World {
     long kills = 0;
     std::uint64_t survivorZombieHits = 0;
     CombatMetrics combat;
+    ShelterMetrics shelter;
     std::array<std::uint64_t, static_cast<int>(Survivor::DeathCause::COUNT)> survivorDeaths{};
     std::uint64_t foodCollected = 0;
     std::uint64_t foodEaten = 0;
@@ -1132,7 +1156,8 @@ struct World {
         SeedCollected, FeedCollected, SeedDelivered, FeedDelivered,
         CrisisStateChanged, OutbreakEvidenceGained, OutbreakFactLearned,
         OutbreakFactRumored, OutbreakFactCorroborated, OutbreakFactConfirmed, CrisisEvacuationStarted,
-        CrisisEvacuationCompleted, CommunityFarmWorkStarted, COUNT
+        CrisisEvacuationCompleted, CommunityFarmWorkStarted,
+        ShelterSought, ShelterReached, BarricadeRaised, BarricadeBreached, COUNT
     };
     inline static constexpr const char* EVENT_KIND_NAME[static_cast<int>(EventKind::COUNT)] = {
         "bite_attempt", "infection_started", "symptoms_started", "survivor_died",
@@ -1141,7 +1166,8 @@ struct World {
         "seed_collected", "feed_collected", "seed_delivered", "feed_delivered",
         "crisis_state_changed", "outbreak_evidence_gained", "outbreak_fact_learned",
         "outbreak_fact_rumored", "outbreak_fact_corroborated", "outbreak_fact_confirmed", "crisis_evacuation_started",
-        "crisis_evacuation_completed", "community_farm_work_started"};
+        "crisis_evacuation_completed", "community_farm_work_started",
+        "shelter_sought", "shelter_reached", "barricade_raised", "barricade_breached"};
     struct Event {
         std::uint64_t sequence = 0;
         std::uint64_t simSeconds = 0;

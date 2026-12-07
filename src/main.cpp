@@ -1307,6 +1307,26 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(w.combat.viewDecisions[1][2]), static_cast<unsigned long long>(w.combat.viewDecisions[1][3]),
                 static_cast<unsigned long long>(w.combat.viewDecisions[0][0]), static_cast<unsigned long long>(w.combat.viewDecisions[0][1]),
                 static_cast<unsigned long long>(w.combat.viewDecisions[0][2]), static_cast<unsigned long long>(w.combat.viewDecisions[0][3]));
+    {
+        const ShelterMetrics& sh = w.shelter;
+        std::printf("          shelter: sought %llu | reached %llu | no destination %llu | abandoned %llu | refuge compromised %llu | shelter-in-place starts %llu\n",
+                    static_cast<unsigned long long>(sh.sought), static_cast<unsigned long long>(sh.reached),
+                    static_cast<unsigned long long>(sh.noDestination), static_cast<unsigned long long>(sh.abandoned),
+                    static_cast<unsigned long long>(sh.compromised),
+                    static_cast<unsigned long long>(sh.shelterInPlaceStarts));
+        std::printf("          barricades: actions %llu (%.0f build-seconds) | raised >=50%% %llu | zombie break-seconds %.0f | breached %llu | opened by occupants %llu\n",
+                    static_cast<unsigned long long>(sh.barricadeActions), sh.barricadeBuildSeconds,
+                    static_cast<unsigned long long>(sh.barricadesRaised), sh.zombieBreakSeconds,
+                    static_cast<unsigned long long>(sh.barricadeBreaches),
+                    static_cast<unsigned long long>(sh.barricadesOpenedByOccupants));
+        std::printf("          refuge chosen by type (sought/reached):");
+        for (int type = 0; type < N_SITE_TYPES; ++type)
+            if (sh.soughtByType[type] > 0)
+                std::printf(" %s=%llu/%llu", SITE_TYPE_NAME[type],
+                            static_cast<unsigned long long>(sh.soughtByType[type]),
+                            static_cast<unsigned long long>(sh.reachedByType[type]));
+        std::printf("\n");
+    }
     std::printf("          zombie melee: connected bites %llu (uninfected/infected targets %llu/%llu) | no prey/dead/out of reach/cooldown/crowd %llu/%llu/%llu/%llu/%llu | retargets after death %llu | human damage %.1f | lethal bites %llu | post-mortem turns %llu\n",
                 static_cast<unsigned long long>(w.bites),
                 static_cast<unsigned long long>(w.combat.zombieBitesOnUninfected),

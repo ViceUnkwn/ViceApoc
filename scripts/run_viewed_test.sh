@@ -33,7 +33,7 @@ threads="${VICEAPOC_THREADS:-8}"
 echo "Building current ViceApoc sources with $threads OpenMP threads..."
 g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp -Isrc \
   src/main.cpp src/ai/brain.cpp src/ai/perception.cpp \
-  src/sim/actions.cpp src/sim/county.cpp src/sim/sim.cpp src/sim/supply.cpp \
+  src/sim/actions.cpp src/sim/county.cpp src/sim/shelter.cpp src/sim/sim.cpp src/sim/supply.cpp \
   -o build/zombie_sim
 
 echo "Saving run bundle to $base.*"

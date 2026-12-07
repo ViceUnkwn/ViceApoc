@@ -219,6 +219,11 @@ inline constexpr bool isFirearm(WeaponKind k) {
 inline constexpr bool isMelee(WeaponKind k) {
     return k == WeaponKind::Knife || k == WeaponKind::Bat || k == WeaponKind::Axe;
 }
+// Melee hits a fresh weapon survives: roughly 8 kills for a knife, 20 for a
+// bat and 45 for an axe against a 1.0 HP zombie.
+inline constexpr float meleeDurabilityFor(WeaponKind k) {
+    return k == WeaponKind::Knife ? 40.f : (k == WeaponKind::Bat ? 60.f : (k == WeaponKind::Axe ? 90.f : 0.f));
+}
 
 // Result of executing the previous action interval. Keeping this separate
 // from action time lets reports distinguish useful work from empty decisions.
@@ -410,6 +415,7 @@ struct Survivor {
     int seedItems = 0, feedItems = 0;
     int medicalItems = 0, toolItems = 0, fuelUnits = 0;
     WeaponKind weapon = WeaponKind::None;
+    float weaponDurability = 0.f;   // melee hits left before the weapon breaks
     int ammunition = 0;
     std::uint64_t lastShotSeconds = 0;
     float nutritionReserveDays = 14.f; // remaining energy reserve in baseline ration-days
@@ -1077,7 +1083,8 @@ struct World {
     std::uint64_t farmSeedsCollected = 0, farmFeedCollected = 0;
     std::uint64_t farmSeedsDelivered = 0, farmFeedDelivered = 0;
     std::uint64_t medicalItemsScavenged = 0, toolsScavenged = 0;
-    std::uint64_t weaponsScavenged = 0, ammunitionScavenged = 0, meleeWeaponsScavenged = 0;
+    std::uint64_t weaponsScavenged = 0, ammunitionScavenged = 0, meleeWeaponsScavenged = 0,
+                  meleeWeaponsBroken = 0;
     std::uint64_t foodEatenFromCarry = 0, foodEatenAtHome = 0, foodEatenAtPublicSite = 0;
     std::uint64_t foodRestockPlansStarted = 0, foodRestockPlansFailed = 0;
     std::uint64_t foodProduced = 0;

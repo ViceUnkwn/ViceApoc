@@ -1576,6 +1576,7 @@ World makeCountyWorld(unsigned seed, int population, GroundZeroOrigin origin, in
                 const float k = w.rnd01();
                 s.weapon = (handsOn && k < .5f) ? WeaponKind::Axe :
                            (k < .45f ? WeaponKind::Knife : (k < .85f ? WeaponKind::Bat : WeaponKind::Axe));
+                s.weaponDurability = meleeDurabilityFor(s.weapon);
             }
         }
         if (s.householdId < 0 || s.householdId >= static_cast<int>(w.households.size())) continue;

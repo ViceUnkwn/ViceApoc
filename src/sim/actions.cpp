@@ -508,6 +508,13 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                     ++w.combat.survivorMeleeKills;
                     s.n.morale = clamp01(s.n.morale + 0.03f);
                 }
+                if (isMelee(s.weapon) && (s.weaponDurability -= 1.f) <= 0.f) {
+                    // The weapon snaps or is too battered to use; back to bare hands
+                    // until the person scavenges a replacement.
+                    s.weapon = WeaponKind::None;
+                    s.weaponDurability = 0.f;
+                    ++w.meleeWeaponsBroken;
+                }
                 emitSurvivorNoise(w, s, 0.9f);
                 return ActionOutcome::Progress;
             }
@@ -732,6 +739,7 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                 if (l.type == SiteType::GunStore) s.weapon = WeaponKind::Knife;
                 else if (l.type == SiteType::Police) s.weapon = WeaponKind::Bat;
                 else s.weapon = k < .40f ? WeaponKind::Axe : (k < .80f ? WeaponKind::Bat : WeaponKind::Knife);
+                s.weaponDurability = meleeDurabilityFor(s.weapon);
                 ++w.meleeWeaponsScavenged;
                 emitSurvivorNoise(w, s, 0.2f);
                 return ActionOutcome::Progress;

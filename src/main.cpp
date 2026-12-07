@@ -1601,12 +1601,13 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(siteMedical),
                 static_cast<unsigned long long>(siteTools),
                 static_cast<unsigned long long>(siteMaterials));
-    std::printf("          scavenged weapons/melee/ammo/medical/tools %llu/%llu/%llu/%llu/%llu\n",
+    std::printf("          scavenged weapons/melee/ammo/medical/tools %llu/%llu/%llu/%llu/%llu | melee weapons broken %llu\n",
                 static_cast<unsigned long long>(w.weaponsScavenged),
                 static_cast<unsigned long long>(w.meleeWeaponsScavenged),
                 static_cast<unsigned long long>(w.ammunitionScavenged),
                 static_cast<unsigned long long>(w.medicalItemsScavenged),
-                static_cast<unsigned long long>(w.toolsScavenged));
+                static_cast<unsigned long long>(w.toolsScavenged),
+                static_cast<unsigned long long>(w.meleeWeaponsBroken));
     const std::size_t activeFoodPlans = static_cast<std::size_t>(std::count_if(
         w.sv.begin(), w.sv.end(), [](const Survivor& s) { return s.alive && s.foodTargetSite >= 0; }));
     const double population = w.sv.empty() ? 1.0 : static_cast<double>(w.sv.size());

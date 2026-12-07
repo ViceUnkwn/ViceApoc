@@ -14,3 +14,6 @@ build/
 __pycache__/
 *.py[cod]
 run*.log
+*.csv
+*.jsonl
+*.log

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /mnt/d/Coding/ViceApoc
+cd "$(dirname "$0")/.."
 mkdir -p build/logs
 
 THREADS="${THREADS:-8}"
@@ -20,7 +20,7 @@ export OMP_PLACES=cores
 echo "Building zombie_sim with $THREADS OpenMP threads..."
 g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp -Isrc \
     src/main.cpp src/ai/brain.cpp src/ai/perception.cpp \
-    src/sim/actions.cpp src/sim/county.cpp src/sim/sim.cpp \
+    src/sim/actions.cpp src/sim/county.cpp src/sim/sim.cpp src/sim/supply.cpp \
     -o build/zombie_sim
 
 run_baseline() {

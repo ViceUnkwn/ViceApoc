@@ -826,9 +826,13 @@ void step(World& w, std::uint64_t stopAt) {
                 (s.nightShift ? (w.hourOfDay() >= s.shiftStartHour || w.hourOfDay() < s.shiftEndHour)
                               : (w.hourOfDay() >= s.shiftStartHour && w.hourOfDay() < s.shiftEndHour));
             const float evacuationDrive = evacuationDriveFor(s, d.percept.outbreakAwareness);
-            if (!s.crisisEvacuating && currentlyOnShift && d.percept.outbreakAwareness >= .48f &&
-                evacuationDrive >= .68f) {
+            const bool awayFromHome = s.homeSite >= 0 &&
+                s.homeSite < static_cast<int>(w.loot.size()) &&
+                dist2(s.pos, w.loot[s.homeSite].pos) > 100.f;
+            if (!s.crisisEvacuating && currentlyOnShift && awayFromHome &&
+                d.percept.outbreakAwareness >= .48f && evacuationDrive >= .68f) {
                 s.crisisEvacuating = true;
+                s.crisisEvacuationStartSeconds = now;
                 const EntityId home = s.homeSite >= 0 && s.homeSite < static_cast<int>(w.loot.size())
                     ? w.loot[s.homeSite].entity : EntityId{};
                 ++w.crisisEvacuationsStarted;
@@ -846,6 +850,12 @@ void step(World& w, std::uint64_t stopAt) {
                 w.recordEvent(World::EventKind::CrisisEvacuationCompleted,
                               s.entity, w.loot[s.homeSite].entity, s.pos,
                               s.outbreakAwareness);
+            }
+            if (s.crisisEvacuating && now >= s.crisisEvacuationStartSeconds + 6 * SECONDS_PER_HOUR) {
+                // Never lock someone out of their job forever if they were
+                // diverted or home is unreachable; they may re-trigger later.
+                s.crisisEvacuating = false;
+                ++w.crisisEvacuationsAbandoned;
             }
             updateCrisisState(w, s);
             if (s.cur == Action::Scavenge && needsFoodRestock(w, s) &&

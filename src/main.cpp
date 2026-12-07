@@ -1232,7 +1232,7 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
         crisisEvacuees += survivor.crisisEvacuating ? 1u : 0u;
         totalAwareness += survivor.outbreakAwareness;
     }
-    std::printf("CRISIS    awareness avg %.3f | routine/concerned/alerted/survival %llu/%llu/%llu/%llu | evacuating now %llu | evacuation starts/completions %llu/%llu | rumor transfers %llu | state changes %llu\n",
+    std::printf("CRISIS    awareness avg %.3f | routine/concerned/alerted/survival %llu/%llu/%llu/%llu | evacuating now %llu | evacuation starts/completions/abandoned %llu/%llu/%llu | rumor transfers %llu | state changes %llu\n",
                 r.alive ? totalAwareness / r.alive : 0.0,
                 static_cast<unsigned long long>(crisisCounts[0]),
                 static_cast<unsigned long long>(crisisCounts[1]),
@@ -1241,6 +1241,7 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(crisisEvacuees),
                 static_cast<unsigned long long>(w.crisisEvacuationsStarted),
                 static_cast<unsigned long long>(w.crisisEvacuationsCompleted),
+                static_cast<unsigned long long>(w.crisisEvacuationsAbandoned),
                 static_cast<unsigned long long>(w.crisisRumorTransmissions),
                 static_cast<unsigned long long>(w.crisisStateTransitions));
     std::printf("          evidence among living seen-zombie/heard/symptom/bite/bitten/death/rumor/self-symptom/reanimation %llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu | evidence events %llu\n",

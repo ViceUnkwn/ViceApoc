@@ -362,6 +362,7 @@ struct Survivor {
     bool nightShift = false;
     bool inpatient = false;
     bool crisisEvacuating = false;
+    std::uint64_t crisisEvacuationStartSeconds = 0;
     float outbreakAwareness = 0.f;
     CrisisState crisisState = CrisisState::Routine;
     std::uint16_t outbreakEvidence = 0;
@@ -1083,7 +1084,8 @@ struct World {
     std::uint64_t crisisEvidenceEvents = 0;
     std::uint64_t crisisFactsLearned = 0, crisisFactRumors = 0;
     std::uint64_t crisisFactCorroborations = 0, crisisFactConfirmations = 0;
-    std::uint64_t crisisEvacuationsStarted = 0, crisisEvacuationsCompleted = 0;
+    std::uint64_t crisisEvacuationsStarted = 0, crisisEvacuationsCompleted = 0,
+                  crisisEvacuationsAbandoned = 0;
     std::uint64_t roadRouteCalls = 0, roadRouteFallbacks = 0;
     std::uint64_t roadAttachProjectionTests = 0, roadTravelProjectionTests = 0;
     std::uint64_t roadAttachFullScans = 0, roadTravelFullScans = 0;

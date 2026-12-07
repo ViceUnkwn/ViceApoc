@@ -248,7 +248,12 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
              s.nutritionReserveDays < 1.f || s.hydrationReserveDays < .5f ? .62f : 1.50f)
             : 0.42f) *
             (1.f - p.threat * 0.85f) * (0.80f + 0.20f * (1.f - n.fatigue));
-    if (onShift && p.outbreakAwareness >= .48f) {
+    // onShift is false while evacuating, so without this the strong leave
+    // score vanished the moment the flag flipped and commute fell to 0.42.
+    const bool evacuatingAway = s.crisisEvacuating && s.homeSite >= 0 &&
+        s.homeSite < static_cast<int>(w.loot.size()) &&
+        dist2XY(s.pos, w.loot[s.homeSite].pos) > 100.f;
+    if (evacuatingAway || (onShift && p.outbreakAwareness >= .48f)) {
         const float evacuationDrive = evacuationDriveFor(s, p.outbreakAwareness);
         const float leaveWorkScore = clamp01((evacuationDrive - .24f) / .55f) *
                                      (.78f + .22f * s.t.caution) *

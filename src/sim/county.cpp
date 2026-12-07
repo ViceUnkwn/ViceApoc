@@ -1613,15 +1613,38 @@ void seedDelayedOutbreak(World& w) {
             candidates.emplace_back(w.randomFor(s.entity.value, 0, 0x44454c4159454442ULL), i);
         }
     };
-    if (hospitalOrigin) collect([](const Survivor& s) { return s.inpatient; });
+    if (hospitalOrigin) {
+        // Inpatients first, then hospital staff if there are fewer inpatients than
+        // index cases, so ground zero always stays inside the hospital.
+        collect([](const Survivor& s) { return s.inpatient; });
+        const std::size_t inpatients = candidates.size();
+        int hospitalSite = -1;
+        for (int i = 0; i < static_cast<int>(w.loot.size()); ++i)
+            if (w.loot[i].type == SiteType::Hospital) { hospitalSite = i; break; }
+        if (static_cast<int>(inpatients) < w.pendingIndexCases && hospitalSite >= 0) {
+            std::vector<std::pair<float, int>> inpatientList = candidates;
+            collect([&](const Survivor& s) { return !s.inpatient && s.workSite == hospitalSite; });
+            std::sort(candidates.begin(), candidates.end());
+            candidates.insert(candidates.begin(), inpatientList.begin(), inpatientList.end());
+        }
+    }
     if (candidates.empty())
         collect([&](const Survivor& s) {
             return !s.inpatient && s.age >= 18 &&
                    (w.pendingOrigin != GroundZeroOrigin::Workplace || s.workSite >= 0);
         });
-    std::sort(candidates.begin(), candidates.end(), [](const auto& a, const auto& b) {
-        return a.first == b.first ? a.second < b.second : a.first < b.first;
-    });
+    if (!hospitalOrigin)
+        std::sort(candidates.begin(), candidates.end(), [](const auto& a, const auto& b) {
+            return a.first == b.first ? a.second < b.second : a.first < b.first;
+        });
+    else {
+        // Sort inpatients among themselves, then staff among themselves (already in that order).
+        std::stable_sort(candidates.begin(), candidates.end(), [&](const auto& a, const auto& b) {
+            const bool ai = w.sv[a.second].inpatient, bi = w.sv[b.second].inpatient;
+            if (ai != bi) return ai;
+            return a.first == b.first ? a.second < b.second : a.first < b.first;
+        });
+    }
     int seeded = 0;
     for (const auto& c : candidates) {
         if (seeded >= w.pendingIndexCases) break;

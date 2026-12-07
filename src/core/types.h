@@ -210,9 +210,15 @@ constexpr int N_ACTIONS = (int)Action::COUNT;
 inline constexpr const char* ACTION_NAME[N_ACTIONS] = {
     "Flee", "Fight", "Hide", "Eat", "Rest", "Scavenge", "HelpAlly", "JoinGroup", "Explore", "Commute", "Work", "ShareFood", "Drink"};
 
-enum class WeaponKind : std::uint8_t { None, Handgun, Shotgun, Rifle, COUNT };
+enum class WeaponKind : std::uint8_t { None, Handgun, Shotgun, Rifle, Knife, Bat, Axe, COUNT };
 inline constexpr const char* WEAPON_KIND_NAME[static_cast<int>(WeaponKind::COUNT)] = {
-    "none", "handgun", "shotgun", "rifle"};
+    "none", "handgun", "shotgun", "rifle", "knife", "bat", "axe"};
+inline constexpr bool isFirearm(WeaponKind k) {
+    return k == WeaponKind::Handgun || k == WeaponKind::Shotgun || k == WeaponKind::Rifle;
+}
+inline constexpr bool isMelee(WeaponKind k) {
+    return k == WeaponKind::Knife || k == WeaponKind::Bat || k == WeaponKind::Axe;
+}
 
 // Result of executing the previous action interval. Keeping this separate
 // from action time lets reports distinguish useful work from empty decisions.
@@ -248,6 +254,7 @@ struct CombatMetrics {
     std::uint64_t zombieAttackDeadTarget = 0;
     std::uint64_t zombieAttackCooldownBlocked = 0;
     std::uint64_t zombieAttackOutOfReach = 0;
+    std::uint64_t zombieAttackCrowdBlocked = 0;
     std::uint64_t zombieAttackRetargets = 0;
     std::uint64_t zombieVictimTicksWithMultipleAttackers = 0;
     std::uint64_t zombieBitesBeyondFirstOnVictimTick = 0;
@@ -755,6 +762,7 @@ struct Loot {
     int supplyTargetStock = 0;       // normal-operations food stock this outlet is restocked toward
     std::array<int, 3> nearestOutlets{-1, -1, -1}; // closest grocery-type outlets for routine shopping
     int weaponStock = 0, ammunitionStock = 0, buildingMaterialStock = 0;
+    int meleeStock = 0;              // knives, bats and axes (hardware, lumber, farm supply, ...)
     int seedStock = 0, feedStock = 0;
     float seedUseRemainder = 0.f, feedUseRemainder = 0.f;
     int livestock = 0;
@@ -1065,7 +1073,7 @@ struct World {
     std::uint64_t farmSeedsCollected = 0, farmFeedCollected = 0;
     std::uint64_t farmSeedsDelivered = 0, farmFeedDelivered = 0;
     std::uint64_t medicalItemsScavenged = 0, toolsScavenged = 0;
-    std::uint64_t weaponsScavenged = 0, ammunitionScavenged = 0;
+    std::uint64_t weaponsScavenged = 0, ammunitionScavenged = 0, meleeWeaponsScavenged = 0;
     std::uint64_t foodEatenFromCarry = 0, foodEatenAtHome = 0, foodEatenAtPublicSite = 0;
     std::uint64_t foodRestockPlansStarted = 0, foodRestockPlansFailed = 0;
     std::uint64_t foodProduced = 0;
@@ -1076,7 +1084,8 @@ struct World {
     std::array<std::uint64_t, N_OCCUPATIONS> workSecondsByOccupation{};
     std::uint64_t studySeconds = 0;
     std::uint64_t infections = 0, bites = 0, biteInfections = 0, biteFailedRolls = 0,
-                  repeatBiteAttempts = 0, reanimations = 0, resourceConflicts = 0;
+                  repeatBiteAttempts = 0, reanimations = 0, resourceConflicts = 0,
+                  postMortemTurns = 0;
     std::uint64_t survivorThinkEvents = 0, zombieThinkEvents = 0;
     std::uint64_t knowledgeShareCalls = 0, knowledgeItemsTransferred = 0;
     std::uint64_t contactRelationshipsFormed = 0;

@@ -1302,7 +1302,7 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(w.combat.survivorShotsMissed),
                 w.combat.survivorFirearmDamage,
                 static_cast<unsigned long long>(w.combat.survivorFirearmKills));
-    std::printf("          zombie melee: connected bites %llu (uninfected/infected targets %llu/%llu) | no prey/dead/out of reach/cooldown %llu/%llu/%llu/%llu | retargets after death %llu | human damage %.1f | lethal bites %llu\n",
+    std::printf("          zombie melee: connected bites %llu (uninfected/infected targets %llu/%llu) | no prey/dead/out of reach/cooldown/crowd %llu/%llu/%llu/%llu/%llu | retargets after death %llu | human damage %.1f | lethal bites %llu | post-mortem turns %llu\n",
                 static_cast<unsigned long long>(w.bites),
                 static_cast<unsigned long long>(w.combat.zombieBitesOnUninfected),
                 static_cast<unsigned long long>(w.combat.zombieBitesOnInfected),
@@ -1310,9 +1310,11 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(w.combat.zombieAttackDeadTarget),
                 static_cast<unsigned long long>(w.combat.zombieAttackOutOfReach),
                 static_cast<unsigned long long>(w.combat.zombieAttackCooldownBlocked),
+                static_cast<unsigned long long>(w.combat.zombieAttackCrowdBlocked),
                 static_cast<unsigned long long>(w.combat.zombieAttackRetargets),
                 w.combat.zombieBiteDamage,
-                static_cast<unsigned long long>(w.combat.zombieLethalBites));
+                static_cast<unsigned long long>(w.combat.zombieLethalBites),
+                static_cast<unsigned long long>(w.postMortemTurns));
     std::printf("          same-sim-second pile-ons: victim-seconds with 2+ zombies %llu | extra connected bites %llu | max attackers on one victim %llu | duplicate same-zombie bites/due events %llu/%llu | bite audit mismatches %llu\n",
                 static_cast<unsigned long long>(w.combat.zombieVictimTicksWithMultipleAttackers),
                 static_cast<unsigned long long>(w.combat.zombieBitesBeyondFirstOnVictimTick),
@@ -1574,10 +1576,11 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(farmWorkersAtWork));
     printFarmActionCounts("all:", farmWorkerActions);
     printFarmActionCounts("on-shift actions:", farmWorkersOnShiftActions);
-    std::uint64_t armedSurvivors = 0, carriedRounds = 0;
+    std::uint64_t armedSurvivors = 0, meleeArmed = 0, carriedRounds = 0;
     std::uint64_t siteWeapons = 0, siteRounds = 0, siteMedical = 0, siteTools = 0, siteMaterials = 0;
     for (const Survivor& s : w.sv) {
         if (s.alive && s.weapon != WeaponKind::None) ++armedSurvivors;
+        if (s.alive && isMelee(s.weapon)) ++meleeArmed;
         if (s.alive) carriedRounds += static_cast<std::uint64_t>(std::max(0, s.ammunition));
     }
     for (const Loot& site : w.loot) {
@@ -1587,16 +1590,18 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
         siteTools += static_cast<std::uint64_t>(std::max(0, site.toolStock));
         siteMaterials += static_cast<std::uint64_t>(std::max(0, site.buildingMaterialStock));
     }
-    std::printf("SUPPLIES  armed survivors %llu | rounds carried/site %llu/%llu | weapons at sites %llu | medical/tools/materials at sites %llu/%llu/%llu\n",
+    std::printf("SUPPLIES  armed survivors %llu (melee %llu) | rounds carried/site %llu/%llu | weapons at sites %llu | medical/tools/materials at sites %llu/%llu/%llu\n",
                 static_cast<unsigned long long>(armedSurvivors),
+                static_cast<unsigned long long>(meleeArmed),
                 static_cast<unsigned long long>(carriedRounds),
                 static_cast<unsigned long long>(siteRounds),
                 static_cast<unsigned long long>(siteWeapons),
                 static_cast<unsigned long long>(siteMedical),
                 static_cast<unsigned long long>(siteTools),
                 static_cast<unsigned long long>(siteMaterials));
-    std::printf("          scavenged weapons/ammo/medical/tools %llu/%llu/%llu/%llu\n",
+    std::printf("          scavenged weapons/melee/ammo/medical/tools %llu/%llu/%llu/%llu/%llu\n",
                 static_cast<unsigned long long>(w.weaponsScavenged),
+                static_cast<unsigned long long>(w.meleeWeaponsScavenged),
                 static_cast<unsigned long long>(w.ammunitionScavenged),
                 static_cast<unsigned long long>(w.medicalItemsScavenged),
                 static_cast<unsigned long long>(w.toolsScavenged));

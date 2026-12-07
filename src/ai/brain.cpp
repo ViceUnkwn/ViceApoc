@@ -51,6 +51,7 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     const std::size_t zombieFactIndex = static_cast<std::size_t>(OutbreakFact::ZombieThreat);
     const float zombieThreatConfidence = knowsZombieThreatDirectly ? 1.f :
         ((s.outbreakRumors & zombieFact) ? s.outbreakFactConfidence[zombieFactIndex] : 0.f);
+    if (isMelee(s.weapon)) sc[(int)Action::Fight] *= 1.2f; // a real weapon makes fighting credible
     if (s.weapon == WeaponKind::None && sc[(int)Action::Fight] > 0.f) {
         // A confirmed threat makes an unarmed fistfight less attractive. A
         // rumor shifts the choice in proportion to how believable it seemed.
@@ -93,12 +94,13 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     const float crisisKnowledge = clamp01((p.outbreakAwareness - .12f) / .55f);
     const float equipmentNeed = dangerKnown && s.weapon == WeaponKind::None
         ? (.60f + .25f * s.t.caution + .15f * s.skills[static_cast<int>(Skill::Security)])
-        : (dangerKnown && s.weapon != WeaponKind::None && s.ammunition < 8
+        : (dangerKnown && isFirearm(s.weapon) && s.ammunition < 8
             ? .45f + .35f * (1.f - s.ammunition / 8.f) : 0.f);
     const float crisisEquipmentNeed = s.weapon == WeaponKind::None
         ? crisisKnowledge * (.52f + .20f * s.t.caution +
                              .12f * s.skills[static_cast<int>(Skill::Security)])
-        : (s.ammunition < 8 ? crisisKnowledge * .45f * (1.f - s.ammunition / 8.f) : 0.f);
+        : (isFirearm(s.weapon) && s.ammunition < 8
+               ? crisisKnowledge * .45f * (1.f - s.ammunition / 8.f) : 0.f);
     const float medicalNeed = s.medicalItems < 2 && (s.hp < .88f || p.hurtIdx >= 0)
         ? .45f + .45f * (1.f - s.hp) : 0.f;
     const float toolNeed = s.toolItems < 2 &&

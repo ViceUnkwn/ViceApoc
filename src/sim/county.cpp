@@ -441,6 +441,11 @@ int addSite(World& w, Vec p, SiteType type, std::string name, int stock, int cap
         (type == SiteType::GunStore ? 12 + static_cast<int>(w.rnd(0.f, 45.f)) : 0);
     s.ammunitionStock = type == SiteType::Police ? 1800 + static_cast<int>(w.rnd(0.f, 6200.f)) :
         (type == SiteType::GunStore ? 800 + static_cast<int>(w.rnd(0.f, 4200.f)) : 0);
+    s.meleeStock = type == SiteType::Hardware ? 10 + static_cast<int>(w.rnd(0.f, 25.f)) :
+        (type == SiteType::Lumberyard ? 8 + static_cast<int>(w.rnd(0.f, 20.f)) :
+        (type == SiteType::FarmSupply ? 8 + static_cast<int>(w.rnd(0.f, 20.f)) :
+        (type == SiteType::GunStore ? 6 + static_cast<int>(w.rnd(0.f, 12.f)) :
+        (type == SiteType::Police ? 4 + static_cast<int>(w.rnd(0.f, 8.f)) : 0))));
     s.buildingMaterialStock = type == SiteType::Lumberyard ? 1200 + static_cast<int>(w.rnd(0.f, 4800.f)) :
         ((type == SiteType::Hardware || type == SiteType::Warehouse || type == SiteType::Factory)
             ? 100 + static_cast<int>(w.rnd(0.f, 900.f)) : 0);
@@ -1561,6 +1566,17 @@ World makeCountyWorld(unsigned seed, int population, GroundZeroOrigin origin, in
                  s.occupation == Occupation::Agriculture || s.occupation == Occupation::AnimalCare) &&
                 w.rnd01() < .55f)
                 s.toolItems = 1;
+        }
+        if (s.age >= 16 && s.weapon == WeaponKind::None) {
+            // Ordinary household and work gear: kitchen knives, a bat in the
+            // closet, axes for people who work with their hands.
+            const bool handsOn = s.occupation == Occupation::Agriculture ||
+                s.occupation == Occupation::Construction || s.occupation == Occupation::Repair;
+            if (w.rnd01() < (handsOn ? .45f : .30f)) {
+                const float k = w.rnd01();
+                s.weapon = (handsOn && k < .5f) ? WeaponKind::Axe :
+                           (k < .45f ? WeaponKind::Knife : (k < .85f ? WeaponKind::Bat : WeaponKind::Axe));
+            }
         }
         if (s.householdId < 0 || s.householdId >= static_cast<int>(w.households.size())) continue;
         const Household& household = w.households[s.householdId];

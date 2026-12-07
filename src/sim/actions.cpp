@@ -476,13 +476,21 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                 return ActionOutcome::Progress;
             }
             ++w.combat.survivorMeleeAttempts;
-            const float hitChancePerSecond = 0.06f + 0.12f * s.t.aggression +
-                0.10f * s.skills[static_cast<int>(Skill::Security)];
+            const float securitySkill = s.skills[static_cast<int>(Skill::Security)];
+            float meleeHitMul = 1.f;
+            float meleeDamage = 0.02f + 0.03f * s.t.aggression + 0.03f * securitySkill;
+            switch (s.weapon) {
+            case WeaponKind::Knife: meleeHitMul = 1.5f; meleeDamage = .22f + .10f * securitySkill; break;
+            case WeaponKind::Bat:   meleeHitMul = 1.3f; meleeDamage = .38f + .10f * securitySkill; break;
+            case WeaponKind::Axe:   meleeHitMul = 1.2f; meleeDamage = .60f + .12f * securitySkill; break;
+            default: break;
+            }
+            const float hitChancePerSecond = std::min(.90f, (0.06f + 0.12f * s.t.aggression +
+                0.10f * securitySkill) * meleeHitMul);
             if (w.rnd01() < 1.f - std::pow(1.f - hitChancePerSecond, dt)) {
                 // Bare-handed attacks are intentionally much weaker than
                 // firearms and make close combat a costly last resort.
-                const float damage = 0.02f + 0.03f * s.t.aggression +
-                    0.03f * s.skills[static_cast<int>(Skill::Security)];
+                const float damage = meleeDamage;
                 z.hp -= damage;
                 w.combat.survivorMeleeDamage += damage;
                 ++w.survivorZombieHits;
@@ -700,7 +708,8 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                     }
                 }
             }
-            else if (dist2(s.pos, l.pos) < 4.f && l.weaponStock > 0 && s.weapon == WeaponKind::None &&
+            else if (dist2(s.pos, l.pos) < 4.f && l.weaponStock > 0 &&
+                     (s.weapon == WeaponKind::None || isMelee(s.weapon)) &&
                      w.rnd01() < 1.f - std::pow(.90f, dt)) {
                 --l.weaponStock;
                 if (l.type == SiteType::Police || w.rnd01() < .45f) s.weapon = WeaponKind::Handgun;
@@ -710,8 +719,19 @@ ActionOutcome act(World& w, int i, const Percept& p, float elapsedSeconds) {
                 emitSurvivorNoise(w, s, 0.2f);
                 return ActionOutcome::Progress;
             }
+            else if (dist2(s.pos, l.pos) < 4.f && l.meleeStock > 0 && s.weapon == WeaponKind::None &&
+                     w.rnd01() < 1.f - std::pow(.90f, dt)) {
+                --l.meleeStock;
+                const float k = w.rnd01();
+                if (l.type == SiteType::GunStore) s.weapon = WeaponKind::Knife;
+                else if (l.type == SiteType::Police) s.weapon = WeaponKind::Bat;
+                else s.weapon = k < .40f ? WeaponKind::Axe : (k < .80f ? WeaponKind::Bat : WeaponKind::Knife);
+                ++w.meleeWeaponsScavenged;
+                emitSurvivorNoise(w, s, 0.2f);
+                return ActionOutcome::Progress;
+            }
             else if (dist2(s.pos, l.pos) < 4.f && l.ammunitionStock > 0 &&
-                     s.weapon != WeaponKind::None && s.ammunition < 24 &&
+                     isFirearm(s.weapon) && s.ammunition < 24 &&
                      w.rnd01() < 1.f - std::pow(.82f, dt)) {
                 const int collected = std::min({12, 24 - s.ammunition, l.ammunitionStock});
                 l.ammunitionStock -= collected;
@@ -1148,6 +1168,21 @@ ActionOutcome zact(World& w, int zi, const ZPercept& p, float elapsedSeconds) {
                 ++w.combat.zombieAttackOutOfReach;
                 return ActionOutcome::NoEffect;
             }
+            // Only so many bodies fit around one person. Zombies beyond the
+            // nearest few are crowded out and must wait for a gap.
+            constexpr int maxSimultaneousAttackers = 4;
+            const float ownD2 = dist2(z.pos, prey.pos);
+            int closer = 0;
+            w.zombieGrid.forEach(prey.pos, biteReachMeters, biteReachMeters, [&](int j) {
+                if (j == zi || j < 0 || j >= static_cast<int>(w.zb.size()) || !w.zb[j].alive) return;
+                const float d2 = dist2(w.zb[j].pos, prey.pos);
+                if (d2 > biteReachMeters * biteReachMeters) return;
+                if (d2 < ownD2 || (d2 == ownD2 && j < zi)) ++closer;
+            });
+            if (closer >= maxSimultaneousAttackers) {
+                ++w.combat.zombieAttackCrowdBlocked;
+                return ActionOutcome::NoEffect;
+            }
             const bool preyWasUninfected = prey.infection == Survivor::InfectionState::None;
             prey.lastBiteSeconds = w.simSeconds == 0 ? 1 : w.simSeconds;
             prey.lastBiteSource = z.entity;
@@ -1186,7 +1221,7 @@ ActionOutcome zact(World& w, int zi, const ZPercept& p, float elapsedSeconds) {
                 ++w.repeatBiteAttempts;
             }
             const float hpBeforeBite = prey.hp;
-            const float damage = .05f + .04f * z.t.aggression;
+            const float damage = .10f + .08f * z.t.aggression;
             prey.hp -= damage;
             w.combat.zombieBiteDamage += damage;
             if (prey.hp <= 0.f && prey.deathCause != Survivor::DeathCause::Infection)

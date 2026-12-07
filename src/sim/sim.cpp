@@ -250,8 +250,15 @@ void killSurvivor(World& w, std::uint32_t i) {
                   static_cast<float>(static_cast<int>(s.deathCause)));
     w.survivorGrid.update(static_cast<int>(i), s.pos, false);
     w.scentGrid.update(static_cast<int>(i), s.pos, false);
-    if (s.infection != Survivor::InfectionState::None)
+    if (s.infection != Survivor::InfectionState::None) {
         w.turning.push_back({s.pos, s.t.fitness, 30, true, s.buildingSite, s.floor, s.entity});
+    } else if (s.deathCause == Survivor::DeathCause::Zombie) {
+        // Mauled to death before incubation finished: still rises, a bit
+        // slower. Counted as an infection so the infection ledger balances.
+        ++w.infections;
+        ++w.postMortemTurns;
+        w.turning.push_back({s.pos, s.t.fitness, 60, true, s.buildingSite, s.floor, s.entity});
+    }
     for (int j : w.survivorGrid.query(s.pos, 25.f, 25.f)) {
         if (j < 0 || j >= static_cast<int>(w.sv.size()) || !w.sv[j].alive ||
             dist2(w.sv[j].pos, s.pos) > 625.f) continue;

@@ -308,10 +308,11 @@ Percept perceive(World& w, int i) {
         if (l.stock > 0 && s.food < 6)
             interest = std::max(interest, .25f + .55f * s.n.hunger + .20f / (1.f + s.food));
         if ((p.threat > .05f || s.outbreakAwareness > .20f) &&
-            s.weapon == WeaponKind::None && l.weaponStock > 0)
+            (s.weapon == WeaponKind::None ? (l.weaponStock > 0 || l.meleeStock > 0)
+                                          : (isMelee(s.weapon) && l.weaponStock > 0)))
             interest = std::max(interest, .72f + .16f * s.t.caution + .12f * s.skills[static_cast<int>(Skill::Security)]);
         if ((p.threat > .03f || s.outbreakAwareness > .20f) &&
-            s.weapon != WeaponKind::None && s.ammunition < 12 && l.ammunitionStock > 0)
+            isFirearm(s.weapon) && s.ammunition < 12 && l.ammunitionStock > 0)
             interest = std::max(interest, .66f + .24f * (1.f - s.ammunition / 12.f));
         if (l.medicalStock > 0 && s.medicalItems < 2 && (s.hp < .9f || p.hurtIdx >= 0 ||
             s.skills[static_cast<int>(Skill::Medical)] > .55f))

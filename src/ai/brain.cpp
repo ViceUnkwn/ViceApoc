@@ -51,7 +51,18 @@ std::array<float, N_ACTIONS> scoreActions(World& w, const Survivor& s, const Per
     const std::size_t zombieFactIndex = static_cast<std::size_t>(OutbreakFact::ZombieThreat);
     const float zombieThreatConfidence = knowsZombieThreatDirectly ? 1.f :
         ((s.outbreakRumors & zombieFact) ? s.outbreakFactConfidence[zombieFactIndex] : 0.f);
-    if (isMelee(s.weapon)) sc[(int)Action::Fight] *= 1.2f; // a real weapon makes fighting credible
+    // Fighting is credible in proportion to how fast the weapon kills a 1.0 HP
+    // zombie: knife ~5 hits, bat ~3, axe ~2, loaded firearm 1-3 shots.
+    float weaponConfidence = 1.f;
+    switch (s.weapon) {
+    case WeaponKind::Knife: weaponConfidence = 1.3f; break;
+    case WeaponKind::Bat:   weaponConfidence = 1.6f; break;
+    case WeaponKind::Axe:   weaponConfidence = 1.9f; break;
+    case WeaponKind::Handgun: case WeaponKind::Shotgun: case WeaponKind::Rifle:
+        weaponConfidence = s.ammunition > 0 ? 1.8f : 1.f; break;
+    default: break;
+    }
+    sc[(int)Action::Fight] *= weaponConfidence;
     if (s.weapon == WeaponKind::None && sc[(int)Action::Fight] > 0.f) {
         // A confirmed threat makes an unarmed fistfight less attractive. A
         // rumor shifts the choice in proportion to how believable it seemed.

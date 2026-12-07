@@ -1302,6 +1302,11 @@ static void printSnapshot(const World& w, const Result& r, std::uint64_t initial
                 static_cast<unsigned long long>(w.combat.survivorShotsMissed),
                 w.combat.survivorFirearmDamage,
                 static_cast<unsigned long long>(w.combat.survivorFirearmKills));
+    std::printf("          decisions with zombie in view (fight/flee/hide/other): armed %llu/%llu/%llu/%llu | unarmed %llu/%llu/%llu/%llu\n",
+                static_cast<unsigned long long>(w.combat.viewDecisions[1][0]), static_cast<unsigned long long>(w.combat.viewDecisions[1][1]),
+                static_cast<unsigned long long>(w.combat.viewDecisions[1][2]), static_cast<unsigned long long>(w.combat.viewDecisions[1][3]),
+                static_cast<unsigned long long>(w.combat.viewDecisions[0][0]), static_cast<unsigned long long>(w.combat.viewDecisions[0][1]),
+                static_cast<unsigned long long>(w.combat.viewDecisions[0][2]), static_cast<unsigned long long>(w.combat.viewDecisions[0][3]));
     std::printf("          zombie melee: connected bites %llu (uninfected/infected targets %llu/%llu) | no prey/dead/out of reach/cooldown/crowd %llu/%llu/%llu/%llu/%llu | retargets after death %llu | human damage %.1f | lethal bites %llu | post-mortem turns %llu\n",
                 static_cast<unsigned long long>(w.bites),
                 static_cast<unsigned long long>(w.combat.zombieBitesOnUninfected),

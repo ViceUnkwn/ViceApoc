@@ -824,6 +824,11 @@ void step(World& w, std::uint64_t stopAt) {
                 ally.lastKnowledgeShareSeconds = shareTime;
             }
             }
+            if (d.percept.zIdx >= 0) {
+                const int bucket = nextAction == Action::Fight ? 0 : nextAction == Action::Flee ? 1 :
+                                   nextAction == Action::Hide ? 2 : 3;
+                ++w.combat.viewDecisions[s.weapon != WeaponKind::None ? 1 : 0][bucket];
+            }
             s.cur = nextAction;
             s.actionPercept = d.percept;
             s.hasActionPercept = true;

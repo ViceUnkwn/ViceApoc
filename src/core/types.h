@@ -240,6 +240,8 @@ struct ActionCounters {
 // or was still recovering. These are cumulative, low-cost counters suitable
 // for periodic headless-run summaries.
 struct CombatMetrics {
+    // Decisions made with a zombie in view, by [armed?][fight, flee, hide, other].
+    std::array<std::array<std::uint64_t, 4>, 2> viewDecisions{};
     std::uint64_t survivorFightNoTarget = 0;
     std::uint64_t survivorFightDeadTarget = 0;
     std::uint64_t survivorFightMoveSteps = 0;
